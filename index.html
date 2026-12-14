@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="black-blue">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,16 +7,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
-  <!-- Layered Black & Electric Blue Cyber Workspace Background -->
+  <!-- Layered Cyber Workspace Background -->
   <div class="bg-layer">
     <div class="bg-radial"></div>
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-grid"></div>
     <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Sideways Animated Kinetic Marquee Rails (React to Scroll / Swipe Up & Down) -->
+  <div class="side-rail rail-left" aria-hidden="true">
+    <div class="rail-track" id="rail-track-left">
+      <span>GAMEEEEEE WINNN // CLUTCH OR KICK // ICHIGO'S WORLD // HISJETT#GOATS // ALERN // </span>
+      <span>GAMEEEEEE WINNN // CLUTCH OR KICK // ICHIGO'S WORLD // HISJETT#GOATS // ALERN // </span>
+    </div>
+  </div>
+  <div class="side-rail rail-right" aria-hidden="true">
+    <div class="rail-track" id="rail-track-right">
+      <span>LEVEL UP // ZERO LIMITS // VALORANT &amp; MINECRAFT // ICHIGOAT.XYZ // GG EZ // </span>
+      <span>LEVEL UP // ZERO LIMITS // VALORANT &amp; MINECRAFT // ICHIGOAT.XYZ // GG EZ // </span>
+    </div>
   </div>
 
   <!-- Warp Transition Sweep Overlay -->
@@ -74,17 +88,23 @@
           <option value="default">Cursor: Default</option>
           <option value="mc-sword">MC: Diamond Sword ⚔️</option>
           <option value="val-kunai">VAL: Jett's Kunai 🗡️</option>
-          <option value="val-crosshair">Crosshair: Ice Blue (+)</option>
-          <option value="dot-crosshair">Crosshair: Azure Dot (•)</option>
+          <option value="val-crosshair">Crosshair: Cyber (+)</option>
+          <option value="dot-crosshair">Crosshair: Neon Dot (•)</option>
           <option value="spin-reticle">Crosshair: Cyber Reticle ⌖</option>
         </select>
       </div>
 
-      <!-- White / Black Theme Toggle -->
-      <button id="theme-toggle" class="hud-btn theme-btn" aria-label="Switch Black or White Theme" title="Toggle Black / White Theme">
-        <span id="theme-icon">☀️</span>
-        <span id="theme-label">White</span>
-      </button>
+      <!-- Multi-Background Theme Selector (Black & Blue, Black & Green, Cyber Purple, Crimson, White) -->
+      <div class="hud-control">
+        <label for="theme-select" class="sr-only">Background Theme</label>
+        <select id="theme-select" class="hud-select theme-select" title="Switch Background Palette">
+          <option value="black-blue">Theme: Black &amp; Blue 🔵</option>
+          <option value="black-green">Theme: Black &amp; Green 🟢</option>
+          <option value="black-purple">Theme: Black &amp; Violet 🟣</option>
+          <option value="black-crimson">Theme: Black &amp; Crimson 🔴</option>
+          <option value="white">Theme: Clean White ☀️</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -94,7 +114,7 @@
     <button class="dot-btn" data-section="games" title="02 / Games"></button>
     <button class="dot-btn" data-section="ranks" title="03 / Peak Ranks"></button>
     <button class="dot-btn" data-section="hobbies" title="04 / Hobbies"></button>
-    <button class="dot-btn" data-section="contact" title="05 / Contact"></button>
+    <button class="dot-btn" data-section="contact" title="05 / Tickets & Contact"></button>
   </div>
 
   <!-- OG Songs & Search Modal -->
@@ -171,7 +191,7 @@
 
       <button class="nav-item" data-section="contact">
         <span class="nav-num">05</span>
-        <span>Contact Me</span>
+        <span>Support Tickets &amp; Chat</span>
       </button>
     </nav>
 
@@ -181,12 +201,12 @@
     </div>
   </aside>
 
-  <!-- Main Workspace Viewport -->
+  <!-- Main Workspace Viewport (Always lands on Home Page) -->
   <main class="main-content" id="swipe-viewport">
     <!-- SECTION 01: HERO & INTRO -->
     <section id="section-home" class="view-section active">
       <div class="hero-card">
-        <div class="workspace-tag stagger-item">01 / WORKSPACE • BLACK &amp; ELECTRIC BLUE</div>
+        <div class="workspace-tag stagger-item">01 / WORKSPACE • ICHIGOAT.XYZ</div>
         <h1 class="glow-title stagger-item">Ichigo's world</h1>
 
         <p class="intro-bio stagger-item">
@@ -201,7 +221,7 @@
           <button class="btn-primary" id="explore-games-btn">02 / My Games &amp; IDs</button>
           <button class="btn-ghost" id="hero-music-btn">🎵 Play Faded</button>
           <button class="btn-ghost" id="hero-jukebox-btn">🎧 OG Songs &amp; Search</button>
-          <button class="btn-ghost" id="open-contact-btn">05 / Contact Me</button>
+          <button class="btn-ghost" id="open-contact-btn">05 / Open a Ticket</button>
         </div>
 
         <!-- Quick Modular Status Cards -->
@@ -211,15 +231,15 @@
             <strong>Gaming IDs</strong>
             <span>Valorant (HisJett#goats) • MC (Alern)</span>
           </div>
-          <div class="module-tile" id="quick-crosshair-tile">
+          <div class="module-tile" id="quick-theme-tile">
             <span class="mod-index">MOD // 02</span>
-            <strong>Random Crosshair</strong>
-            <span>Click to cycle animated cursors</span>
+            <strong>Switch Vibe Color</strong>
+            <span>Click to cycle Black &amp; Blue / Green / More</span>
           </div>
           <div class="module-tile" data-jump="contact">
             <span class="mod-index">MOD // 03</span>
-            <strong>Direct Message</strong>
-            <span>Send a note straight to my Discord</span>
+            <strong>Live Ticket System</strong>
+            <span>Open a ticket, get replies &amp; track ID</span>
           </div>
         </div>
 
@@ -238,13 +258,11 @@
         <p id="game-subtitle">Select Valorant or Minecraft to equip its animated cursor and inspect my in-game ID.</p>
       </div>
 
-      <!-- Quick Game Switcher Tabs -->
       <div class="game-pills-bar stagger-item">
         <button class="game-pill active" data-game="valorant">Valorant</button>
         <button class="game-pill" data-game="minecraft">Minecraft</button>
       </div>
 
-      <!-- Featured Game Detail Card -->
       <div id="game-detail-card" class="glass-card game-detail-card stagger-item">
         <div class="game-detail-top">
           <div class="game-identity">
@@ -285,7 +303,6 @@
         </div>
       </div>
 
-      <!-- Side-by-Side Featured Cards for Valorant & Minecraft -->
       <div class="featured-duo stagger-item">
         <div class="glass-card duo-card" data-game="valorant">
           <div class="duo-head">
@@ -372,7 +389,7 @@
         </div>
         <div class="glass-card">
           <h3>💻 Enhancing Websites</h3>
-          <p>Customizing domains, building clean dark/light interfaces, and experimenting with web tools.</p>
+          <p>Customizing domains, building clean multi-theme interfaces, and experimenting with web tools.</p>
         </div>
         <div class="glass-card">
           <h3>🎧 OG Gaming Music</h3>
@@ -381,44 +398,119 @@
       </div>
     </section>
 
-    <!-- SECTION 05: CONTACT ME (DISCORD WEBHOOK) -->
+    <!-- SECTION 05: LIVE TICKET SYSTEM (VISITOR + ICHIGO STAFF PANEL) -->
     <section id="section-contact" class="view-section">
       <div class="panel-header stagger-item">
-        <span class="eyebrow">05 / DIRECT DISCORD BRIDGE</span>
-        <h2>Contact Me</h2>
-        <p>Enter your email and message, then press <strong>Enter</strong> (or click Send) to forward it directly to my Discord.</p>
+        <span class="eyebrow">05 / LIVE SUPPORT &amp; DIRECT TICKETS</span>
+        <h2>Ticket Desk</h2>
+        <p>Open a ticket to chat with me, check replies using your Ticket ID, or sign into Ichigo Admin to reply and close tickets.</p>
       </div>
 
-      <form id="discord-form" class="glass-card contact-form stagger-item">
-        <div class="form-group">
-          <label for="sender-email">Your Email</label>
-          <input
-            type="email"
-            id="sender-email"
-            placeholder="you@example.com"
-            required
-          />
+      <div class="ticket-tabs stagger-item">
+        <button type="button" class="ticket-tab active" data-tview="create">+ Open New Ticket</button>
+        <button type="button" class="ticket-tab" data-tview="lookup">🔍 Track / Reply to Ticket</button>
+        <button type="button" class="ticket-tab" data-tview="admin">🛡️ Ichigo Admin Panel</button>
+      </div>
+
+      <!-- VIEW A: CREATE NEW TICKET -->
+      <div id="tview-create" class="ticket-panel active stagger-item">
+        <form id="create-ticket-form" class="glass-card contact-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ticket-name">Your Name / IGN</label>
+              <input type="text" id="ticket-name" placeholder="e.g. JettMain" required />
+            </div>
+            <div class="form-group">
+              <label for="ticket-email">Your Email</label>
+              <input type="email" id="ticket-email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ticket-topic">Topic</label>
+            <select id="ticket-topic" class="form-select">
+              <option value="Queue Valorant / Minecraft">🎮 Queue Valorant / Minecraft</option>
+              <option value="General Question">💬 General Question</option>
+              <option value="Collab / Website Stuff">💻 Collab / Website Stuff</option>
+              <option value="Other">⚡ Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ticket-message">Your Message</label>
+            <textarea
+              id="ticket-message"
+              rows="3"
+              placeholder="Yo Ichigo! Let's queue Valorant or talk..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="create-ticket-btn" class="btn-primary full-width">
+            Create Ticket &amp; Notify Ichigo ⚡
+          </button>
+
+          <div id="create-status" class="form-status" role="status"></div>
+        </form>
+      </div>
+
+      <!-- VIEW B: TRACK & REPLY TO EXISTING TICKET -->
+      <div id="tview-lookup" class="ticket-panel stagger-item">
+        <div class="glass-card ticket-box">
+          <form id="lookup-ticket-form" class="song-search-bar">
+            <input
+              type="text"
+              id="lookup-ticket-id"
+              placeholder="Enter Ticket ID (e.g. TKT-4821)..."
+              required
+            />
+            <button type="submit" class="btn-primary">Load Ticket</button>
+          </form>
+          <div id="recent-tickets-bar" class="recent-tickets-bar"></div>
+          <div id="visitor-thread-container"></div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="sender-message">Your Message <span class="hint">(Press Enter to send, Shift+Enter for new line)</span></label>
-          <textarea
-            id="sender-message"
-            rows="4"
-            placeholder="Yo Ichigo! Let's play Valorant or Minecraft..."
-            required
-          ></textarea>
+      <!-- VIEW C: ICHIGO ADMIN PANEL -->
+      <div id="tview-admin" class="ticket-panel stagger-item">
+        <div class="glass-card ticket-box">
+          <div id="admin-lock-box">
+            <span class="eyebrow">OWNER ACCESS ONLY</span>
+            <h3 style="margin-bottom: 8px;">Ichigo Admin Console</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+              Enter your admin PIN (<code>ichigo2026</code>) to view all tickets, reply as Ichigo, close, reopen, or delete tickets.
+            </p>
+            <form id="admin-login-form" class="song-search-bar">
+              <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN..." required />
+              <button type="submit" class="btn-primary">Unlock Console</button>
+            </form>
+            <div id="admin-login-status" class="form-status"></div>
+          </div>
+
+          <div id="admin-dashboard" style="display: none;">
+            <div class="admin-topbar">
+              <div>
+                <span class="eyebrow">STAFF MODE ACTIVE</span>
+                <h3>All Support Tickets (<span id="admin-ticket-count">0</span>)</h3>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" id="admin-refresh-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">↻ Refresh</button>
+                <button type="button" id="admin-logout-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">Lock 🔒</button>
+              </div>
+            </div>
+
+            <div class="admin-split">
+              <div id="admin-ticket-list" class="admin-ticket-list"></div>
+              <div id="admin-thread-view" class="admin-thread-view">
+                <p class="empty-hint">Select any ticket on the left to read messages, reply as Ichigo, or close it.</p>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <button type="submit" id="send-btn" class="btn-primary full-width">
-          Send to Discord ⚡
-        </button>
-
-        <div id="form-status" class="form-status" role="status"></div>
-      </form>
+      </div>
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

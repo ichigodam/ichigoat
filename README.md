@@ -1,3 +1,3 @@
-# Ichigo's World (`ichigoat.xyz`) — v5
+# Ichigo's World (`ichigoat.xyz`) — v7
 
-Black & electric blue personal gaming site with 3D perspective warp page transitions, staggered section reveals, visitor local time + global UTC clock, OG era jukebox with search, Valorant (`HisJett#goats`) & Minecraft (`Alern`) profiles, and a direct Discord Contact form.
+Multi-theme cyber personal gaming site (Black & Blue, Black & Green, Black & Violet, Black & Crimson, Clean White) with sideways scroll-reactive kinetic rails (`GAMEEEEEE WINNN`), pre-wired Discord Webhook ticket alerts, visitor local + global UTC clock, OG era jukebox with search, and Valorant (`HisJett#goats`) & Minecraft (`Alern`) profiles.

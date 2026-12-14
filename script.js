@@ -1,8 +1,13 @@
 // =========================================================================
-// 1. PASTE YOUR DISCORD WEBHOOK URL BELOW (FREE $0 DISCORD API)
-// Discord -> Channel Settings -> Integrations -> Webhooks -> Copy Webhook URL
+// 1. DISCORD WEBHOOK & ADMIN CONFIGURATION (PRE-WIRED FOR ICHIGOAT.XYZ)
 // =========================================================================
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7";
+
+// Admin PIN to unlock "Ichigo Admin Panel" on your website
+const ICHIGO_ADMIN_PIN = "ichigo2026";
+
+// Optional shared JSON endpoint for cross-device ticket sync
+const SHARED_TICKETS_API_URL = "";
 
 // Goated OG Gaming Era Songs Playlist
 const ogSongs = [
@@ -16,7 +21,7 @@ const ogSongs = [
   { title: "My Heart", artist: "Different Heaven & EH!DE", videoId: "jK2aIUmmdP4", era: "OG Outro" }
 ];
 
-// Animated Cursors & Crosshairs Library (Valorant & Minecraft Focus)
+// Animated Cursors & Crosshairs Library
 const cursorsLibrary = {
   "mc-sword": {
     label: "Minecraft Diamond Sword",
@@ -49,7 +54,7 @@ const cursorsLibrary = {
     </svg>`
   },
   "val-crosshair": {
-    label: "Ice Blue Pro Crosshair (+)",
+    label: "Cyber Pro Crosshair (+)",
     isCrosshair: true,
     svg: `<svg viewBox="0 0 40 40" width="36" height="36">
       <rect x="18.5" y="4" width="3" height="10" rx="1" fill="#38bdf8" stroke="#000" stroke-width="1"/>
@@ -60,7 +65,7 @@ const cursorsLibrary = {
     </svg>`
   },
   "dot-crosshair": {
-    label: "Azure Dot Crosshair",
+    label: "Neon Dot Crosshair",
     isCrosshair: true,
     svg: `<svg viewBox="0 0 40 40" width="34" height="34">
       <circle cx="20" cy="20" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -282,16 +287,40 @@ songSearchForm.addEventListener("submit", (e) => {
 });
 
 // =========================================================================
-// 4. 3D WARP SLIDE TRANSITIONS (SWIPE / WHEEL / KEYBOARD) — 5 SECTIONS
+// 4. 3D WARP SLIDE + SIDEWAYS KINETIC MARQUEE ANIMATION ("GAMEEEEEE WINNN")
 // =========================================================================
 const sectionOrder = ["home", "games", "ranks", "hobbies", "contact"];
 let currentSectionIndex = 0;
 let lastPageSwitchTime = 0;
+let railOffset = 0;
 
 const viewSections = document.querySelectorAll(".view-section");
 const navItems = document.querySelectorAll(".nav-item[data-section]");
 const pageDots = document.querySelectorAll(".dot-btn[data-section]");
 const warpBeam = document.getElementById("warp-beam");
+const railLeftTrack = document.getElementById("rail-track-left");
+const railRightTrack = document.getElementById("rail-track-right");
+const sideRails = document.querySelectorAll(".side-rail");
+
+const railPhrasesBySection = {
+  home: "GAMEEEEEE WINNN // ICHIGO'S WORLD // CLUTCH OR KICK // HISJETT#GOATS // ALERN // ",
+  games: "GAMEEEEEE WINNN // VALORANT & MINECRAFT // DIAMOND SWORD // JETT KUNAI // ",
+  ranks: "GAMEEEEEE WINNN // PEAK RANK GRIND // ASCENDANT & PVP PRO // NEVER SURRENDER // ",
+  hobbies: "GAMEEEEEE WINNN // ANIME // GAMING // WEB DESIGN // ALAN WALKER VIBES // ",
+  contact: "GAMEEEEEE WINNN // DIRECT TICKET DESK // ICHIGOAT.XYZ // PING DISCORD // "
+};
+
+function animateSideRails(direction) {
+  railOffset += direction * 75;
+  railLeftTrack.style.transform = `rotate(180deg) translateY(${railOffset}px)`;
+  railRightTrack.style.transform = `translateY(${-railOffset}px)`;
+
+  sideRails.forEach((r) => r.classList.add("boost"));
+  clearTimeout(window.__railBoostTimer);
+  window.__railBoostTimer = setTimeout(() => {
+    sideRails.forEach((r) => r.classList.remove("boost"));
+  }, 550);
+}
 
 function triggerWarpBeam(goingBackward) {
   warpBeam.classList.remove("sweep-down", "sweep-up");
@@ -309,6 +338,9 @@ function showSection(sectionId) {
 
   if (changed) {
     triggerWarpBeam(goingBackward);
+    animateSideRails(goingBackward ? -1 : 1);
+    const phrase = railPhrasesBySection[sectionId] || railPhrasesBySection.home;
+    railLeftTrack.innerHTML = `<span>${phrase}</span><span>${phrase}</span>`;
   }
 
   viewSections.forEach((sec) => {
@@ -329,6 +361,9 @@ function showSection(sectionId) {
   });
 }
 
+// Always land cleanly on the Home Page on load
+showSection("home");
+
 function goNextSection() {
   const now = Date.now();
   if (now - lastPageSwitchTime < 550) return;
@@ -347,6 +382,7 @@ function goPrevSection() {
 
 window.addEventListener("wheel", (e) => {
   if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
+  if (e.target.closest(".chat-feed, .admin-ticket-list")) return;
   if (Math.abs(e.deltaY) < 35) return;
   if (e.deltaY > 0) {
     goNextSection();
@@ -362,10 +398,15 @@ window.addEventListener("touchstart", (e) => {
 
 window.addEventListener("touchend", (e) => {
   if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
+  if (e.target.closest(".chat-feed, .admin-ticket-list")) return;
   const touchEndY = e.changedTouches[0].screenY;
   const diffY = touchStartY - touchEndY;
   if (Math.abs(diffY) < 55) return;
-  goNextSection();
+  if (diffY > 0) {
+    goNextSection();
+  } else {
+    goPrevSection();
+  }
 }, { passive: true });
 
 window.addEventListener("keydown", (e) => {
@@ -384,8 +425,30 @@ pageDots.forEach((dot) => {
 document.getElementById("swipe-next-cue").addEventListener("click", goNextSection);
 
 // =========================================================================
-// 5. SIDEBAR, THEME TOGGLE & CURSORS
+// 5. MULTI-BACKGROUND THEME SELECTOR, SIDEBAR & CURSORS
 // =========================================================================
+const themeSelect = document.getElementById("theme-select");
+const themeValues = ["black-blue", "black-green", "black-purple", "black-crimson", "white"];
+
+function setTheme(theme) {
+  const validTheme = themeValues.includes(theme) ? theme : "black-blue";
+  document.documentElement.setAttribute("data-theme", validTheme);
+  localStorage.setItem("ichigo-theme-v7", validTheme);
+  themeSelect.value = validTheme;
+}
+
+setTheme(localStorage.getItem("ichigo-theme-v7") || "black-blue");
+
+themeSelect.addEventListener("change", (e) => {
+  setTheme(e.target.value);
+});
+
+document.getElementById("quick-theme-tile").addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = themeValues[(themeValues.indexOf(current) + 1) % themeValues.length];
+  setTheme(next);
+});
+
 const menuToggle = document.getElementById("menu-toggle");
 const closeMenu = document.getElementById("close-menu");
 const sidebar = document.getElementById("sidebar");
@@ -398,28 +461,6 @@ const gamePills = document.querySelectorAll(".game-pill[data-game]");
 const customCursor = document.getElementById("custom-cursor");
 const cursorGraphic = document.getElementById("cursor-graphic");
 const crosshairSelect = document.getElementById("crosshair-select");
-const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-const themeLabel = document.getElementById("theme-label");
-
-function setTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("ichigo-theme", theme);
-  if (theme === "light") {
-    themeIcon.textContent = "🌙";
-    themeLabel.textContent = "Black";
-  } else {
-    themeIcon.textContent = "☀️";
-    themeLabel.textContent = "White";
-  }
-}
-
-setTheme(localStorage.getItem("ichigo-theme") || "dark");
-
-themeToggle.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme");
-  setTheme(current === "dark" ? "light" : "dark");
-});
 
 function openSidebar() {
   sidebar.classList.add("open");
@@ -532,79 +573,436 @@ document.querySelectorAll(".module-tile[data-jump]").forEach((tile) => {
   tile.addEventListener("click", () => showSection(tile.dataset.jump));
 });
 
-const cursorKeys = Object.keys(cursorsLibrary);
-let cursorCycleIdx = 0;
-document.getElementById("quick-crosshair-tile").addEventListener("click", () => {
-  const nextKey = cursorKeys[cursorCycleIdx % cursorKeys.length];
-  cursorCycleIdx++;
-  applyCursor(nextKey);
-});
+// =========================================================================
+// 6. FULL TICKET SYSTEM (CREATE, VISITOR REPLY, ICHIGO ADMIN REPLY & CLOSE)
+// =========================================================================
+const TICKETS_STORAGE_KEY = "ichigo_support_tickets_v1";
+const MY_TICKET_IDS_KEY = "ichigo_my_ticket_ids_v1";
+let selectedAdminTicketId = null;
+let activeVisitorTicketId = null;
+let isAdminUnlocked = false;
 
-// Contact Me -> Discord Webhook
-const discordForm = document.getElementById("discord-form");
-const messageInput = document.getElementById("sender-message");
-const emailInput = document.getElementById("sender-email");
-const formStatus = document.getElementById("form-status");
-const sendBtn = document.getElementById("send-btn");
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-messageInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    discordForm.requestSubmit();
+async function loadTickets() {
+  if (SHARED_TICKETS_API_URL) {
+    try {
+      const res = await fetch(SHARED_TICKETS_API_URL);
+      if (res.ok) {
+        const data = await res.json();
+        return Array.isArray(data) ? data : (data.record || []);
+      }
+    } catch (e) {
+      console.warn("Shared API fallback to localStorage", e);
+    }
   }
-});
-
-discordForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = emailInput.value.trim();
-  const message = messageInput.value.trim();
-  if (!email || !message) return;
-
-  if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("PASTE_YOUR")) {
-    formStatus.className = "form-status error";
-    formStatus.textContent = "Paste your Discord Webhook URL at line 5 of script.js to receive messages!";
-    return;
-  }
-
-  sendBtn.disabled = true;
-  sendBtn.textContent = "Sending to Discord...";
-  formStatus.textContent = "";
-
   try {
-    const response = await fetch(DISCORD_WEBHOOK_URL, {
+    return JSON.parse(localStorage.getItem(TICKETS_STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+async function saveTickets(tickets) {
+  localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(tickets));
+  if (SHARED_TICKETS_API_URL) {
+    try {
+      await fetch(SHARED_TICKETS_API_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tickets)
+      });
+    } catch (e) {
+      console.warn("Shared API sync failed", e);
+    }
+  }
+}
+
+function getMyTicketIds() {
+  try {
+    return JSON.parse(localStorage.getItem(MY_TICKET_IDS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function addMyTicketId(id) {
+  const list = getMyTicketIds();
+  if (!list.includes(id)) {
+    list.unshift(id);
+    localStorage.setItem(MY_TICKET_IDS_KEY, JSON.stringify(list.slice(0, 8)));
+  }
+  renderRecentTicketChips();
+}
+
+async function notifyDiscordTicket(ticket, eventLabel, latestText) {
+  if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("PASTE_YOUR")) return;
+  const colorMap = { open: 3718648, replied: 2278750, closed: 15548997 };
+  try {
+    await fetch(DISCORD_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username: "Ichigo's World Bot",
+        username: "Ichigo Ticket Bot",
         embeds: [{
-          title: "📩 New Message from ichigoat.xyz",
-          color: 3718648,
+          title: `🎫 [${ticket.id}] ${eventLabel}`,
+          color: colorMap[ticket.status] || 3718648,
           fields: [
-            { name: "From Email", value: email, inline: false },
-            { name: "Message", value: message, inline: false }
+            { name: "From", value: `${ticket.name} (${ticket.email})`, inline: true },
+            { name: "Status", value: ticket.status.toUpperCase(), inline: true },
+            { name: "Topic", value: ticket.topic, inline: false },
+            { name: "Message", value: latestText, inline: false }
           ],
           timestamp: new Date().toISOString()
         }]
       })
     });
+  } catch (e) {
+    console.warn("Discord webhook ping failed", e);
+  }
+}
 
-    if (response.ok) {
-      formStatus.className = "form-status success";
-      formStatus.textContent = "Sent! Your message landed in Ichigo's Discord.";
-      discordForm.reset();
-    } else {
-      throw new Error(`HTTP ${response.status}`);
-    }
-  } catch (err) {
-    formStatus.className = "form-status error";
-    formStatus.textContent = "Failed to send. Check your Discord Webhook URL in script.js.";
-  } finally {
-    sendBtn.disabled = false;
-    sendBtn.textContent = "Send to Discord ⚡";
+const ticketTabs = document.querySelectorAll(".ticket-tab[data-tview]");
+const ticketPanels = document.querySelectorAll(".ticket-panel");
+
+function switchTicketTab(viewName) {
+  ticketTabs.forEach((t) => t.classList.toggle("active", t.dataset.tview === viewName));
+  ticketPanels.forEach((p) => p.classList.toggle("active", p.id === `tview-${viewName}`));
+  if (viewName === "lookup") renderRecentTicketChips();
+  if (viewName === "admin" && isAdminUnlocked) renderAdminDashboard();
+}
+
+ticketTabs.forEach((tab) => {
+  tab.addEventListener("click", () => switchTicketTab(tab.dataset.tview));
+});
+
+const createTicketForm = document.getElementById("create-ticket-form");
+const createStatus = document.getElementById("create-status");
+
+createTicketForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("ticket-name").value.trim();
+  const email = document.getElementById("ticket-email").value.trim();
+  const topic = document.getElementById("ticket-topic").value;
+  const message = document.getElementById("ticket-message").value.trim();
+  if (!name || !email || !message) return;
+
+  const btn = document.getElementById("create-ticket-btn");
+  btn.disabled = true;
+  btn.textContent = "Opening Ticket...";
+
+  const ticketId = "TKT-" + Math.floor(1000 + Math.random() * 9000);
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  const newTicket = {
+    id: ticketId,
+    name,
+    email,
+    topic,
+    status: "open",
+    createdAt: new Date().toISOString(),
+    messages: [
+      { sender: "visitor", author: name, text: message, time: nowStr }
+    ]
+  };
+
+  const tickets = await loadTickets();
+  tickets.unshift(newTicket);
+  await saveTickets(tickets);
+  addMyTicketId(ticketId);
+  await notifyDiscordTicket(newTicket, "New Support Ticket Opened", message);
+
+  createTicketForm.reset();
+  btn.disabled = false;
+  btn.textContent = "Create Ticket & Notify Ichigo ⚡";
+
+  createStatus.className = "form-status success";
+  createStatus.innerHTML = `Ticket <strong>${ticketId}</strong> created & sent to Ichigo's Discord!`;
+
+  setTimeout(() => {
+    switchTicketTab("lookup");
+    document.getElementById("lookup-ticket-id").value = ticketId;
+    openVisitorTicket(ticketId);
+  }, 650);
+});
+
+function renderRecentTicketChips() {
+  const bar = document.getElementById("recent-tickets-bar");
+  const ids = getMyTicketIds();
+  if (!ids.length) {
+    bar.innerHTML = "";
+    return;
+  }
+  bar.innerHTML = `<span>Your Tickets:</span>` + ids.map((id) =>
+    `<button type="button" class="recent-chip" data-open-id="${escapeHtml(id)}">${escapeHtml(id)}</button>`
+  ).join("");
+
+  bar.querySelectorAll(".recent-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const id = chip.dataset.openId;
+      document.getElementById("lookup-ticket-id").value = id;
+      openVisitorTicket(id);
+    });
+  });
+}
+renderRecentTicketChips();
+
+document.getElementById("lookup-ticket-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const id = document.getElementById("lookup-ticket-id").value.trim().toUpperCase();
+  if (id) openVisitorTicket(id);
+});
+
+async function openVisitorTicket(ticketId) {
+  activeVisitorTicketId = ticketId;
+  const container = document.getElementById("visitor-thread-container");
+  const tickets = await loadTickets();
+  const ticket = tickets.find((t) => t.id.toUpperCase() === ticketId.toUpperCase());
+
+  if (!ticket) {
+    container.innerHTML = `<p class="empty-hint">No ticket found with ID <strong>${escapeHtml(ticketId)}</strong>.</p>`;
+    return;
+  }
+
+  const statusClass = `status-${ticket.status}`;
+  const msgsHtml = ticket.messages.map((m) => `
+    <div class="chat-msg ${m.sender === "staff" ? "staff" : "visitor"}">
+      <div class="chat-meta">
+        <span>${m.sender === "staff" ? "🛡️ Ichigo (Owner)" : escapeHtml(m.author)}</span>
+        <span>${escapeHtml(m.time)}</span>
+      </div>
+      <div>${escapeHtml(m.text)}</div>
+    </div>
+  `).join("");
+
+  const replyControls = ticket.status === "closed"
+    ? `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+         <span style="color:#f87171; font-size:0.85rem;">This ticket has been closed.</span>
+         <button type="button" id="visitor-reopen-btn" class="btn-action-sm">Reopen Ticket ↻</button>
+       </div>`
+    : `<form id="visitor-reply-form" class="reply-bar">
+         <input type="text" id="visitor-reply-input" placeholder="Write a follow-up message..." required />
+         <button type="submit" class="btn-primary">Send Reply</button>
+       </form>`;
+
+  container.innerHTML = `
+    <div class="thread-header">
+      <div>
+        <strong>${escapeHtml(ticket.id)}</strong> — <span>${escapeHtml(ticket.topic)}</span>
+        <div style="font-size:0.78rem; color:var(--text-muted);">Opened by ${escapeHtml(ticket.name)} (${escapeHtml(ticket.email)})</div>
+      </div>
+      <span class="status-pill ${statusClass}">${escapeHtml(ticket.status)}</span>
+    </div>
+    <div class="chat-feed" id="visitor-chat-feed">${msgsHtml}</div>
+    ${replyControls}
+  `;
+
+  const feed = document.getElementById("visitor-chat-feed");
+  if (feed) feed.scrollTop = feed.scrollHeight;
+
+  const replyForm = document.getElementById("visitor-reply-form");
+  if (replyForm) {
+    replyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = document.getElementById("visitor-reply-input").value.trim();
+      if (!text) return;
+      const all = await loadTickets();
+      const target = all.find((t) => t.id === ticket.id);
+      if (!target) return;
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      target.messages.push({ sender: "visitor", author: target.name, text, time: nowStr });
+      if (target.status === "replied") target.status = "open";
+      await saveTickets(all);
+      await notifyDiscordTicket(target, "Visitor Replied to Ticket", text);
+      openVisitorTicket(target.id);
+    });
+  }
+
+  const reopenBtn = document.getElementById("visitor-reopen-btn");
+  if (reopenBtn) {
+    reopenBtn.addEventListener("click", async () => {
+      const all = await loadTickets();
+      const target = all.find((t) => t.id === ticket.id);
+      if (!target) return;
+      target.status = "open";
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      target.messages.push({ sender: "visitor", author: target.name, text: "Reopened the ticket.", time: nowStr });
+      await saveTickets(all);
+      await notifyDiscordTicket(target, "Ticket Reopened by Visitor", "Visitor reopened this ticket.");
+      openVisitorTicket(target.id);
+    });
+  }
+}
+
+// =========================================================================
+// 7. ICHIGO ADMIN PANEL
+// =========================================================================
+document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const pin = document.getElementById("admin-pin-input").value.trim();
+  const statusEl = document.getElementById("admin-login-status");
+  if (pin === ICHIGO_ADMIN_PIN) {
+    isAdminUnlocked = true;
+    document.getElementById("admin-lock-box").style.display = "none";
+    document.getElementById("admin-dashboard").style.display = "block";
+    statusEl.textContent = "";
+    renderAdminDashboard();
+  } else {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "Incorrect Admin PIN.";
   }
 });
 
-// Ambient Black & Electric Blue Particle Canvas
+document.getElementById("admin-logout-btn").addEventListener("click", () => {
+  isAdminUnlocked = false;
+  document.getElementById("admin-pin-input").value = "";
+  document.getElementById("admin-dashboard").style.display = "none";
+  document.getElementById("admin-lock-box").style.display = "block";
+});
+
+document.getElementById("admin-refresh-btn").addEventListener("click", renderAdminDashboard);
+
+async function renderAdminDashboard() {
+  const tickets = await loadTickets();
+  document.getElementById("admin-ticket-count").textContent = tickets.length;
+  const listEl = document.getElementById("admin-ticket-list");
+
+  if (!tickets.length) {
+    listEl.innerHTML = `<p class="empty-hint">No tickets yet.</p>`;
+    document.getElementById("admin-thread-view").innerHTML = `<p class="empty-hint">Waiting for incoming tickets...</p>`;
+    return;
+  }
+
+  if (!selectedAdminTicketId || !tickets.some((t) => t.id === selectedAdminTicketId)) {
+    selectedAdminTicketId = tickets[0].id;
+  }
+
+  listEl.innerHTML = tickets.map((t) => `
+    <button type="button" class="admin-ticket-item ${t.id === selectedAdminTicketId ? "active" : ""}" data-admin-id="${escapeHtml(t.id)}">
+      <div class="admin-ticket-item-top">
+        <strong>${escapeHtml(t.id)}</strong>
+        <span class="status-pill status-${t.status}">${escapeHtml(t.status)}</span>
+      </div>
+      <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(t.name)}</div>
+      <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(t.topic)}</div>
+    </button>
+  `).join("");
+
+  listEl.querySelectorAll(".admin-ticket-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedAdminTicketId = btn.dataset.adminId;
+      renderAdminDashboard();
+    });
+  });
+
+  renderAdminThread(tickets.find((t) => t.id === selectedAdminTicketId));
+}
+
+function renderAdminThread(ticket) {
+  const viewEl = document.getElementById("admin-thread-view");
+  if (!ticket) return;
+
+  const msgsHtml = ticket.messages.map((m) => `
+    <div class="chat-msg ${m.sender === "staff" ? "staff" : "visitor"}">
+      <div class="chat-meta">
+        <span>${m.sender === "staff" ? "🛡️ Ichigo (You)" : escapeHtml(m.author)}</span>
+        <span>${escapeHtml(m.time)}</span>
+      </div>
+      <div>${escapeHtml(m.text)}</div>
+    </div>
+  `).join("");
+
+  const toggleCloseBtn = ticket.status === "closed"
+    ? `<button type="button" id="admin-reopen-btn" class="btn-action-sm">Reopen Ticket ↻</button>`
+    : `<button type="button" id="admin-close-btn" class="btn-danger">Close Ticket ✕</button>`;
+
+  viewEl.innerHTML = `
+    <div class="thread-header">
+      <div>
+        <strong>${escapeHtml(ticket.id)}</strong> • ${escapeHtml(ticket.name)}
+        <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(ticket.email)} • ${escapeHtml(ticket.topic)}</div>
+      </div>
+      <span class="status-pill status-${ticket.status}">${escapeHtml(ticket.status)}</span>
+    </div>
+
+    <div class="admin-actions-row">
+      ${toggleCloseBtn}
+      <button type="button" id="admin-delete-btn" class="btn-danger">Delete Ticket 🗑️</button>
+    </div>
+
+    <div class="chat-feed" id="admin-chat-feed">${msgsHtml}</div>
+
+    <form id="admin-reply-form" class="reply-bar">
+      <input type="text" id="admin-reply-input" placeholder="Reply as Ichigo..." required />
+      <button type="submit" class="btn-primary">Reply ⚡</button>
+    </form>
+  `;
+
+  const feed = document.getElementById("admin-chat-feed");
+  if (feed) feed.scrollTop = feed.scrollHeight;
+
+  document.getElementById("admin-reply-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = document.getElementById("admin-reply-input").value.trim();
+    if (!text) return;
+    const all = await loadTickets();
+    const target = all.find((t) => t.id === ticket.id);
+    if (!target) return;
+    const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    target.messages.push({ sender: "staff", author: "Ichigo", text, time: nowStr });
+    if (target.status !== "closed") target.status = "replied";
+    await saveTickets(all);
+    await notifyDiscordTicket(target, "Ichigo Replied to Ticket", text);
+    renderAdminDashboard();
+  });
+
+  const closeBtn = document.getElementById("admin-close-btn");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", async () => {
+      const all = await loadTickets();
+      const target = all.find((t) => t.id === ticket.id);
+      if (!target) return;
+      target.status = "closed";
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      target.messages.push({ sender: "staff", author: "Ichigo", text: "Ticket marked as CLOSED by Ichigo.", time: nowStr });
+      await saveTickets(all);
+      await notifyDiscordTicket(target, "Ticket Closed by Ichigo", "This ticket has been closed.");
+      renderAdminDashboard();
+    });
+  }
+
+  const reopenBtn = document.getElementById("admin-reopen-btn");
+  if (reopenBtn) {
+    reopenBtn.addEventListener("click", async () => {
+      const all = await loadTickets();
+      const target = all.find((t) => t.id === ticket.id);
+      if (!target) return;
+      target.status = "open";
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      target.messages.push({ sender: "staff", author: "Ichigo", text: "Ticket REOPENED by Ichigo.", time: nowStr });
+      await saveTickets(all);
+      renderAdminDashboard();
+    });
+  }
+
+  document.getElementById("admin-delete-btn").addEventListener("click", async () => {
+    const all = await loadTickets();
+    const filtered = all.filter((t) => t.id !== ticket.id);
+    await saveTickets(filtered);
+    selectedAdminTicketId = null;
+    renderAdminDashboard();
+  });
+}
+
+// =========================================================================
+// 8. AMBIENT DYNAMIC THEME PARTICLE CANVAS
+// =========================================================================
 const canvas = document.getElementById("particle-canvas");
 const ctx = canvas.getContext("2d");
 let particles = [];
