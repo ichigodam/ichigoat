@@ -1,44 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ichigo's World</title>
+  <title>Ichigo's world — ichigoat.xyz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Clean Green-Black Layered Background -->
+  <!-- Layered Cyber Grid + Ambient Aura + Interactive Canvas -->
   <div class="bg-layer">
     <div class="bg-radial"></div>
     <div class="bg-grid"></div>
     <canvas id="particle-canvas"></canvas>
   </div>
 
-  <!-- Animated Custom Weapon Cursor -->
+  <!-- Animated Custom Weapon / Crosshair Cursor -->
   <div id="custom-cursor" class="custom-cursor hidden" aria-hidden="true">
     <div id="cursor-graphic" class="cursor-graphic"></div>
     <div id="cursor-ring" class="cursor-ring"></div>
   </div>
 
-  <!-- Top Left Menu Toggle Button -->
-  <button id="menu-toggle" class="menu-toggle" aria-label="Open Menu" aria-expanded="false">
-    <span class="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </span>
-    <span class="menu-label">MENU</span>
-  </button>
+  <!-- Top Navigation Bar (Kazya-inspired modular workspace HUD) -->
+  <header class="top-hud">
+    <div class="hud-left">
+      <button id="menu-toggle" class="hud-btn menu-toggle" aria-label="Open Menu" aria-expanded="false">
+        <span class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>MENU</span>
+      </button>
 
-  <!-- Active Cursor Status Badge (Top Right) -->
-  <div id="cursor-badge" class="cursor-badge">
-    <span class="badge-dot"></span>
-    <span id="cursor-badge-text">Cursor: Neon Default</span>
-    <button id="reset-cursor-btn" title="Reset Cursor">↺</button>
-  </div>
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        <span>ichigoat.xyz</span>
+        <span class="mono-dim" id="live-clock">00:00</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <!-- Crosshair / Weapon Selector Dropdown -->
+      <div class="hud-control">
+        <label for="crosshair-select" class="sr-only">Cursor Style</label>
+        <select id="crosshair-select" class="hud-select" title="Choose Animated Crosshair or Weapon">
+          <option value="default">Cursor: System Default</option>
+          <option value="mc-sword">MC: Diamond Sword ⚔️</option>
+          <option value="val-kunai">VAL: Jett's Kunai 🗡️</option>
+          <option value="val-crosshair">Crosshair: Cyan Pro (+)</option>
+          <option value="dot-crosshair">Crosshair: Emerald Dot (•)</option>
+          <option value="spin-reticle">Crosshair: Cyber Reticle ⌖</option>
+          <option value="ff-deagle">FF: Desert Eagle 🔫</option>
+          <option value="bgmi-pan">BGMI: Golden Pan 🍳</option>
+        </select>
+      </div>
+
+      <!-- White / Black Theme Toggle -->
+      <button id="theme-toggle" class="hud-btn theme-btn" aria-label="Switch Black or White Theme" title="Toggle Black / White Theme">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </header>
 
   <!-- Sidebar Overlay -->
   <div id="sidebar-overlay" class="sidebar-overlay"></div>
@@ -48,30 +74,27 @@
     <div class="sidebar-header">
       <div class="brand-mini">
         <span class="brand-dot"></span>
-        <span>ICHIGO.XYZ</span>
+        <span>00 / ICHIGO.XYZ</span>
       </div>
       <button id="close-menu" class="close-btn" aria-label="Close Menu">✕</button>
     </div>
 
     <nav class="sidebar-nav">
       <button class="nav-item active" data-section="home">
-        <span class="nav-icon">⌂</span>
-        <span>Home</span>
+        <span class="nav-num">01</span>
+        <span>Home &amp; Intro</span>
       </button>
 
-      <!-- Games Accordion Menu -->
+      <!-- Games Submenu -->
       <div class="nav-group">
-        <button id="games-toggle" class="nav-item has-submenu" data-section="games" aria-expanded="false">
-          <span class="nav-icon">🎮</span>
+        <button id="games-toggle" class="nav-item has-submenu" data-section="games" aria-expanded="true">
+          <span class="nav-num">02</span>
           <span>What Games Do I Play</span>
           <span class="chevron">▾</span>
         </button>
-        <div id="games-submenu" class="submenu">
+        <div id="games-submenu" class="submenu open">
           <button class="sub-item" data-game="valorant">
             <span class="sub-tag">VAL</span> Valorant
-          </button>
-          <button class="sub-item" data-game="roblox">
-            <span class="sub-tag">RBX</span> Roblox
           </button>
           <button class="sub-item" data-game="minecraft">
             <span class="sub-tag">MC</span> Minecraft
@@ -82,107 +105,204 @@
           <button class="sub-item" data-game="bgmi">
             <span class="sub-tag">BGMI</span> BGMI
           </button>
+          <button class="sub-item" data-game="roblox">
+            <span class="sub-tag">RBX</span> Roblox
+          </button>
         </div>
       </div>
 
       <button class="nav-item" data-section="ranks">
-        <span class="nav-icon">🏆</span>
+        <span class="nav-num">03</span>
         <span>Peak Rank in Games</span>
       </button>
 
       <button class="nav-item" data-section="hobbies">
-        <span class="nav-icon">⚡</span>
+        <span class="nav-num">04</span>
         <span>My Hobbies</span>
       </button>
 
+      <button class="nav-item" data-section="socials">
+        <span class="nav-num">05</span>
+        <span>Socials</span>
+      </button>
+
       <button class="nav-item" data-section="contact">
-        <span class="nav-icon">✉</span>
+        <span class="nav-num">06</span>
         <span>Contact Me</span>
       </button>
     </nav>
 
     <div class="sidebar-footer">
-      <p>Click any game to equip its animated cursor.</p>
+      <div class="mono-footer">STATUS: ONLINE // INDIA</div>
+      <p>Switch themes or equip animated crosshairs anytime from the top bar.</p>
     </div>
   </aside>
 
-  <!-- Main Viewport -->
+  <!-- Main Workspace Viewport -->
   <main class="main-content">
-    <!-- SECTION 1: HERO / HOME -->
+    <!-- SECTION 01: HERO & INTRO -->
     <section id="section-home" class="view-section active">
       <div class="hero-card">
-        <div class="status-pill">ONLINE • ICHIGOAT.XYZ</div>
+        <div class="workspace-tag">01 / WORKSPACE • CUSTOM DOMAIN LIVE</div>
         <h1 class="glow-title">Ichigo's world</h1>
-        <p id="motivational-quote" class="motivational-line">
-          "Every legend starts at level one—stay locked in, keep grinding, and turn every setback into your next comeback."
+
+        <p class="intro-bio">
+          Hey, I am Ichigo a 16 year old boy who likes to play games and is curious to try new games and just enhance it with more stuff ig
         </p>
+
+        <p id="motivational-quote" class="motivational-line">
+          "Every legend starts at level one—stay curious, keep grinding, and turn every setback into your next comeback."
+        </p>
+
         <div class="hero-actions">
-          <button class="btn-primary" id="explore-games-btn">Explore My Games</button>
-          <button class="btn-ghost" id="new-quote-btn">New Motivation ↻</button>
+          <button class="btn-primary" id="explore-games-btn">02 / My Games &amp; IDs</button>
+          <button class="btn-ghost" id="open-socials-btn">05 / Socials</button>
+          <button class="btn-ghost" id="new-quote-btn">New Line ↻</button>
+        </div>
+
+        <!-- Quick Modular Status Cards (Kazya-inspired) -->
+        <div class="quick-modules">
+          <div class="module-tile" data-jump="games">
+            <span class="mod-index">MOD // 01</span>
+            <strong>Gaming IDs</strong>
+            <span>Valorant • Minecraft • More</span>
+          </div>
+          <div class="module-tile" id="quick-crosshair-tile">
+            <span class="mod-index">MOD // 02</span>
+            <strong>Random Crosshair</strong>
+            <span>Click to cycle animated cursors</span>
+          </div>
+          <div class="module-tile" data-jump="socials">
+            <span class="mod-index">MOD // 03</span>
+            <strong>Social Handles</strong>
+            <span>Discord • Snapchat • Instagram</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: GAMES SHOWCASE -->
+    <!-- SECTION 02: GAMES SHOWCASE -->
     <section id="section-games" class="view-section">
       <div class="panel-header">
-        <span class="eyebrow">GAME VAULT &amp; CUSTOM CURSORS</span>
-        <h2 id="game-title">Select a Game from the Menu</h2>
-        <p id="game-subtitle">Pick any game below or from the left sidebar to switch your mouse cursor to an animated weapon.</p>
+        <span class="eyebrow">02 / GAME VAULT &amp; ANIMATED CURSORS</span>
+        <h2 id="game-title">What Games Do I Play</h2>
+        <p id="game-subtitle">Select any game below or from the sidebar to equip its animated cursor and inspect my in-game ID.</p>
       </div>
 
+      <!-- Quick Game Switcher Tabs -->
       <div class="game-pills-bar">
-        <button class="game-pill" data-game="valorant">Valorant (Jett's Knife)</button>
-        <button class="game-pill" data-game="minecraft">Minecraft (Diamond Sword)</button>
-        <button class="game-pill" data-game="freefire">Free Fire (Desert Eagle)</button>
-        <button class="game-pill" data-game="bgmi">BGMI (Golden Pan)</button>
-        <button class="game-pill" data-game="roblox">Roblox (Bloxy Katana)</button>
+        <button class="game-pill active" data-game="valorant">Valorant</button>
+        <button class="game-pill" data-game="minecraft">Minecraft</button>
+        <button class="game-pill" data-game="freefire">Free Fire</button>
+        <button class="game-pill" data-game="bgmi">BGMI</button>
+        <button class="game-pill" data-game="roblox">Roblox</button>
       </div>
 
+      <!-- Featured Game Detail Card with Official Logos & Usernames -->
       <div id="game-detail-card" class="glass-card game-detail-card">
         <div class="game-detail-top">
-          <div>
-            <span id="detail-badge" class="rank-chip">CURSOR READY</span>
-            <h3 id="detail-name">Valorant</h3>
+          <div class="game-identity">
+            <div id="detail-logo" class="game-logo-box"></div>
+            <div>
+              <span id="detail-badge" class="rank-chip">ACTIVE PROFILE</span>
+              <h3 id="detail-name">Valorant</h3>
+            </div>
           </div>
-          <div id="detail-weapon-name" class="weapon-tag">Equipped: Jett's Kunai</div>
+
+          <div class="id-and-cursor">
+            <button id="copy-ign-btn" class="ign-badge" title="Click to copy username">
+              <span class="ign-label">USER ID:</span>
+              <strong id="detail-ign">HisJett#goats</strong>
+              <span class="copy-icon">📋</span>
+            </button>
+            <div id="detail-weapon-name" class="weapon-tag">Cursor: Jett's Kunai</div>
+          </div>
         </div>
+
         <p id="detail-desc" class="detail-desc">
-          Fast-paced tactical 5v5 shooter. Main duelist energy—dash in, entry frag, and clutch up rounds with precision blade work.
+          Fast-paced 5v5 tactical shooter. High-mobility duelist plays, clean entry fragging, and crisp Vandal clutches.
         </p>
+
         <div class="detail-stats">
           <div class="stat-box">
             <span class="stat-label">Playstyle</span>
             <span id="detail-style" class="stat-val">Aggressive Duelist / Entry</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Favorite Loadout</span>
+            <span class="stat-label">Favorite Setup</span>
             <span id="detail-loadout" class="stat-val">Vandal + Jett Bladestorm</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Active Cursor</span>
+            <span class="stat-label">Equipped Cursor</span>
             <span id="detail-cursor" class="stat-val">Animated Jett Kunai</span>
           </div>
         </div>
       </div>
+
+      <!-- Side-by-Side Featured Cards for Valorant & Minecraft -->
+      <div class="featured-duo">
+        <div class="glass-card duo-card" data-game="valorant">
+          <div class="duo-head">
+            <div class="mini-logo val-color">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M2 4l9.5 12.2V20L2 8.2V4zm20 0v4.2L15.6 16h-4.8L22 4z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Valorant</h4>
+              <span class="mono-id">HisJett#goats</span>
+            </div>
+          </div>
+          <p>Click to equip Jett's Kunai cursor or copy my Riot ID to queue up.</p>
+        </div>
+
+        <div class="glass-card duo-card" data-game="minecraft">
+          <div class="duo-head">
+            <div class="mini-logo mc-color">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <rect x="2" y="2" width="20" height="20" rx="3" fill="#22c55e"/>
+                <rect x="2" y="2" width="20" height="7" rx="2" fill="#4ade80"/>
+                <rect x="6" y="7" width="4" height="3" fill="#14532d"/>
+                <rect x="14" y="7" width="4" height="3" fill="#14532d"/>
+                <rect x="10" y="10" width="4" height="5" fill="#14532d"/>
+                <rect x="8" y="13" width="8" height="3" fill="#14532d"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Minecraft</h4>
+              <span class="mono-id">Alern</span>
+            </div>
+          </div>
+          <p>Click to equip the default animated Minecraft Diamond Sword cursor.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- SECTION 3: PEAK RANKS -->
+    <!-- SECTION 03: PEAK RANKS -->
     <section id="section-ranks" class="view-section">
       <div class="panel-header">
-        <span class="eyebrow">HALL OF FAME</span>
-        <h2>Peak Ranks in Games</h2>
-        <p>Edit these inside <code>index.html</code> anytime to match your exact personal records.</p>
+        <span class="eyebrow">03 / HALL OF FAME</span>
+        <h2>Peak Rank in Games</h2>
+        <p>Click any card to equip that game's animated cursor.</p>
       </div>
 
       <div class="cards-grid">
         <div class="glass-card rank-card" data-game="valorant">
           <div class="card-top">
             <h3>Valorant</h3>
-            <span class="rank-chip">PEAK</span>
+            <span class="rank-chip">HisJett#goats</span>
           </div>
           <div class="rank-value">Diamond / Ascendant</div>
-          <p>High-sensitivity flicks, clutch 1v3s, and crisp Vandal headshots.</p>
+          <p>Crisp Vandal taps, entry dashes, and clutch 1v3 rounds.</p>
+        </div>
+
+        <div class="glass-card rank-card" data-game="minecraft">
+          <div class="card-top">
+            <h3>Minecraft</h3>
+            <span class="rank-chip">Alern</span>
+          </div>
+          <div class="rank-value">PvP &amp; Survival Pro</div>
+          <p>Diamond sword combos, crystal PvP, and survival builds.</p>
         </div>
 
         <div class="glass-card rank-card" data-game="bgmi">
@@ -191,7 +311,7 @@
             <span class="rank-chip">PEAK</span>
           </div>
           <div class="rank-value">Ace Dominator</div>
-          <p>Hot-drop survivor, close-range M416 + AKM sprays, and chicken dinners.</p>
+          <p>Close-range sprays, zone rotations, and chicken dinners.</p>
         </div>
 
         <div class="glass-card rank-card" data-game="freefire">
@@ -203,60 +323,108 @@
           <p>One-tap Desert Eagle headshots and fast gloo-wall reflexes.</p>
         </div>
 
-        <div class="glass-card rank-card" data-game="minecraft">
-          <div class="card-top">
-            <h3>Minecraft</h3>
-            <span class="rank-chip">EXPERT</span>
-          </div>
-          <div class="rank-value">PvP &amp; Survival Pro</div>
-          <p>Crystal/Sword PvP combos, redstone builds, and hardcore survival runs.</p>
-        </div>
-
         <div class="glass-card rank-card" data-game="roblox">
           <div class="card-top">
             <h3>Roblox</h3>
             <span class="rank-chip">VETERAN</span>
           </div>
           <div class="rank-value">Top Tier Grinder</div>
-          <p>Dominating competitive simulators, obbies, and anime battlegrounds.</p>
+          <p>Competitive battlegrounds, obbies, and anime arenas.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: HOBBIES -->
+    <!-- SECTION 04: HOBBIES -->
     <section id="section-hobbies" class="view-section">
       <div class="panel-header">
-        <span class="eyebrow">BEYOND THE SCREEN</span>
+        <span class="eyebrow">04 / BEYOND THE LOBBY</span>
         <h2>My Hobbies</h2>
-        <p>Things I enjoy doing when I'm not queuing ranked matches.</p>
+        <p>What I spend time on when I'm testing new ideas or taking a break from ranked.</p>
       </div>
 
       <div class="cards-grid">
         <div class="glass-card">
+          <h3>🎮 Trying New Games</h3>
+          <p>Always curious to test different genres, mechanics, and competitive titles with friends.</p>
+        </div>
+        <div class="glass-card">
           <h3>⚔️ Anime &amp; Manga</h3>
-          <p>Huge fan of action-packed shonen storylines, iconic transformations, and unforgettable soundtracks.</p>
+          <p>Big fan of shonen storylines, iconic fights, and unforgettable soundtracks.</p>
         </div>
         <div class="glass-card">
-          <h3>💻 Building Websites</h3>
-          <p>Experimenting with custom domains, dark cyber aesthetics, and interactive web effects.</p>
+          <h3>💻 Enhancing Websites</h3>
+          <p>Customizing domains, building clean dark/light interfaces, and experimenting with web tools.</p>
         </div>
         <div class="glass-card">
-          <h3>🎧 Gaming &amp; Phonk / Lo-Fi</h3>
-          <p>Late-night ranked sessions backed by high-energy phonk beats and chill lo-fi mixes.</p>
-        </div>
-        <div class="glass-card">
-          <h3>🚀 Learning Tech</h3>
-          <p>Exploring how servers, DNS, Cloudflare, and Discord bots connect the internet together.</p>
+          <h3>🎧 Music &amp; Late-Night Grinds</h3>
+          <p>Phonk and chill beats while queuing matches or tinkering with projects.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: CONTACT ME (DISCORD WEBHOOK) -->
+    <!-- SECTION 05: SOCIALS -->
+    <section id="section-socials" class="view-section">
+      <div class="panel-header">
+        <span class="eyebrow">05 / CONNECT &amp; ADD ME</span>
+        <h2>My Socials</h2>
+        <p>Click any social card to copy my exact username to your clipboard.</p>
+      </div>
+
+      <div class="socials-grid">
+        <!-- Discord -->
+        <button class="glass-card social-card discord-card" data-copy="ichigoatwtf" data-platform="Discord">
+          <div class="social-icon-wrap discord-bg">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-platform">DISCORD</span>
+            <strong class="social-handle">ichigoatwtf</strong>
+            <span class="social-action">Click to copy handle</span>
+          </div>
+        </button>
+
+        <!-- Snapchat -->
+        <button class="glass-card social-card snap-card" data-copy="ichigo1.1" data-platform="Snapchat">
+          <div class="social-icon-wrap snap-bg">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12.166 3c2.893 0 5.017 1.884 5.25 4.664.088 1.05-.136 2.24-.27 2.865-.038.177.057.36.228.43.247.1.54.155.825.155.442 0 .914-.148 1.253-.285.19-.077.41-.042.567.088.16.132.226.345.172.545-.188.698-.92 1.224-1.94 1.547-.237.075-.38.313-.334.557.094.502.275 1.132.725 1.773.797 1.135 2.027 1.855 3.657 2.14.234.041.404.245.404.482 0 .202-.126.384-.315.455-.918.344-2.063.575-3.222.68-.182.016-.336.143-.384.32-.12.444-.274.938-.522 1.135-.185.147-.426.204-.716.204-.35 0-.77-.082-1.26-.178-.565-.11-1.205-.235-1.925-.235-.768 0-1.445.134-2.043.252-.542.107-1.01.2-1.41.2-.334 0-.596-.064-.79-.223-.238-.195-.39-.682-.508-1.12-.048-.177-.202-.304-.384-.32-1.16-.105-2.304-.336-3.222-.68a.486.486 0 0 1-.315-.455c0-.237.17-.441.404-.482 1.63-.285 2.86-1.005 3.657-2.14.45-.641.631-1.271.725-1.773a.488.488 0 0 0-.334-.557c-1.02-.323-1.752-.85-1.94-1.547a.488.488 0 0 1 .172-.545.487.487 0 0 1 .567-.088c.339.137.811.285 1.253.285.285 0 .578-.055.825-.155a.487.487 0 0 0 .228-.43c-.134-.625-.358-1.815-.27-2.865C7.149 4.884 9.273 3 12.166 3z"/>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-platform">SNAPCHAT</span>
+            <strong class="social-handle">ichigo1.1</strong>
+            <span class="social-action">Click to copy handle</span>
+          </div>
+        </button>
+
+        <!-- Instagram -->
+        <button class="glass-card social-card insta-card" data-copy="ichigoatwtf" data-platform="Instagram">
+          <div class="social-icon-wrap insta-bg">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-platform">INSTAGRAM</span>
+            <strong class="social-handle">ichigoatwtf</strong>
+            <span class="social-action">Click to copy handle</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="copy-toast" class="copy-toast" role="status"></div>
+    </section>
+
+    <!-- SECTION 06: CONTACT ME (DISCORD WEBHOOK) -->
     <section id="section-contact" class="view-section">
       <div class="panel-header">
-        <span class="eyebrow">DIRECT DISCORD BRIDGE</span>
+        <span class="eyebrow">06 / DIRECT DISCORD BRIDGE</span>
         <h2>Contact Me</h2>
-        <p>Type your email and message below, then press <strong>Enter</strong> (or click Send) to forward it straight to my Discord server.</p>
+        <p>Enter your email and message, then press <strong>Enter</strong> (or click Send) to forward it directly to my Discord.</p>
       </div>
 
       <form id="discord-form" class="glass-card contact-form">
@@ -275,7 +443,7 @@
           <textarea
             id="sender-message"
             rows="4"
-            placeholder="Yo Ichigo! Let's queue Valorant or talk about your site..."
+            placeholder="Yo Ichigo! Let's play Valorant or Minecraft..."
             required
           ></textarea>
         </div>
