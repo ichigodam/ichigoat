@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ichigo's World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Clean Green-Black Layered Background -->
+  <div class="bg-layer">
+    <div class="bg-radial"></div>
+    <div class="bg-grid"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Animated Custom Weapon Cursor -->
+  <div id="custom-cursor" class="custom-cursor hidden" aria-hidden="true">
+    <div id="cursor-graphic" class="cursor-graphic"></div>
+    <div id="cursor-ring" class="cursor-ring"></div>
+  </div>
+
+  <!-- Top Left Menu Toggle Button -->
+  <button id="menu-toggle" class="menu-toggle" aria-label="Open Menu" aria-expanded="false">
+    <span class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="menu-label">MENU</span>
+  </button>
+
+  <!-- Active Cursor Status Badge (Top Right) -->
+  <div id="cursor-badge" class="cursor-badge">
+    <span class="badge-dot"></span>
+    <span id="cursor-badge-text">Cursor: Neon Default</span>
+    <button id="reset-cursor-btn" title="Reset Cursor">↺</button>
+  </div>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Left Collapsible Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+    <div class="sidebar-header">
+      <div class="brand-mini">
+        <span class="brand-dot"></span>
+        <span>ICHIGO.XYZ</span>
+      </div>
+      <button id="close-menu" class="close-btn" aria-label="Close Menu">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+
+      <!-- Games Accordion Menu -->
+      <div class="nav-group">
+        <button id="games-toggle" class="nav-item has-submenu" data-section="games" aria-expanded="false">
+          <span class="nav-icon">🎮</span>
+          <span>What Games Do I Play</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div id="games-submenu" class="submenu">
+          <button class="sub-item" data-game="valorant">
+            <span class="sub-tag">VAL</span> Valorant
+          </button>
+          <button class="sub-item" data-game="roblox">
+            <span class="sub-tag">RBX</span> Roblox
+          </button>
+          <button class="sub-item" data-game="minecraft">
+            <span class="sub-tag">MC</span> Minecraft
+          </button>
+          <button class="sub-item" data-game="freefire">
+            <span class="sub-tag">FF</span> Free Fire
+          </button>
+          <button class="sub-item" data-game="bgmi">
+            <span class="sub-tag">BGMI</span> BGMI
+          </button>
+        </div>
+      </div>
+
+      <button class="nav-item" data-section="ranks">
+        <span class="nav-icon">🏆</span>
+        <span>Peak Rank in Games</span>
+      </button>
+
+      <button class="nav-item" data-section="hobbies">
+        <span class="nav-icon">⚡</span>
+        <span>My Hobbies</span>
+      </button>
+
+      <button class="nav-item" data-section="contact">
+        <span class="nav-icon">✉</span>
+        <span>Contact Me</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Click any game to equip its animated cursor.</p>
+    </div>
+  </aside>
+
+  <!-- Main Viewport -->
+  <main class="main-content">
+    <!-- SECTION 1: HERO / HOME -->
+    <section id="section-home" class="view-section active">
+      <div class="hero-card">
+        <div class="status-pill">ONLINE • ICHIGOAT.XYZ</div>
+        <h1 class="glow-title">Ichigo's world</h1>
+        <p id="motivational-quote" class="motivational-line">
+          "Every legend starts at level one—stay locked in, keep grinding, and turn every setback into your next comeback."
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="explore-games-btn">Explore My Games</button>
+          <button class="btn-ghost" id="new-quote-btn">New Motivation ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GAMES SHOWCASE -->
+    <section id="section-games" class="view-section">
+      <div class="panel-header">
+        <span class="eyebrow">GAME VAULT &amp; CUSTOM CURSORS</span>
+        <h2 id="game-title">Select a Game from the Menu</h2>
+        <p id="game-subtitle">Pick any game below or from the left sidebar to switch your mouse cursor to an animated weapon.</p>
+      </div>
+
+      <div class="game-pills-bar">
+        <button class="game-pill" data-game="valorant">Valorant (Jett's Knife)</button>
+        <button class="game-pill" data-game="minecraft">Minecraft (Diamond Sword)</button>
+        <button class="game-pill" data-game="freefire">Free Fire (Desert Eagle)</button>
+        <button class="game-pill" data-game="bgmi">BGMI (Golden Pan)</button>
+        <button class="game-pill" data-game="roblox">Roblox (Bloxy Katana)</button>
+      </div>
+
+      <div id="game-detail-card" class="glass-card game-detail-card">
+        <div class="game-detail-top">
+          <div>
+            <span id="detail-badge" class="rank-chip">CURSOR READY</span>
+            <h3 id="detail-name">Valorant</h3>
+          </div>
+          <div id="detail-weapon-name" class="weapon-tag">Equipped: Jett's Kunai</div>
+        </div>
+        <p id="detail-desc" class="detail-desc">
+          Fast-paced tactical 5v5 shooter. Main duelist energy—dash in, entry frag, and clutch up rounds with precision blade work.
+        </p>
+        <div class="detail-stats">
+          <div class="stat-box">
+            <span class="stat-label">Playstyle</span>
+            <span id="detail-style" class="stat-val">Aggressive Duelist / Entry</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Favorite Loadout</span>
+            <span id="detail-loadout" class="stat-val">Vandal + Jett Bladestorm</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Active Cursor</span>
+            <span id="detail-cursor" class="stat-val">Animated Jett Kunai</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PEAK RANKS -->
+    <section id="section-ranks" class="view-section">
+      <div class="panel-header">
+        <span class="eyebrow">HALL OF FAME</span>
+        <h2>Peak Ranks in Games</h2>
+        <p>Edit these inside <code>index.html</code> anytime to match your exact personal records.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card rank-card" data-game="valorant">
+          <div class="card-top">
+            <h3>Valorant</h3>
+            <span class="rank-chip">PEAK</span>
+          </div>
+          <div class="rank-value">Diamond / Ascendant</div>
+          <p>High-sensitivity flicks, clutch 1v3s, and crisp Vandal headshots.</p>
+        </div>
+
+        <div class="glass-card rank-card" data-game="bgmi">
+          <div class="card-top">
+            <h3>BGMI</h3>
+            <span class="rank-chip">PEAK</span>
+          </div>
+          <div class="rank-value">Ace Dominator</div>
+          <p>Hot-drop survivor, close-range M416 + AKM sprays, and chicken dinners.</p>
+        </div>
+
+        <div class="glass-card rank-card" data-game="freefire">
+          <div class="card-top">
+            <h3>Free Fire</h3>
+            <span class="rank-chip">PEAK</span>
+          </div>
+          <div class="rank-value">Heroic / Master</div>
+          <p>One-tap Desert Eagle headshots and fast gloo-wall reflexes.</p>
+        </div>
+
+        <div class="glass-card rank-card" data-game="minecraft">
+          <div class="card-top">
+            <h3>Minecraft</h3>
+            <span class="rank-chip">EXPERT</span>
+          </div>
+          <div class="rank-value">PvP &amp; Survival Pro</div>
+          <p>Crystal/Sword PvP combos, redstone builds, and hardcore survival runs.</p>
+        </div>
+
+        <div class="glass-card rank-card" data-game="roblox">
+          <div class="card-top">
+            <h3>Roblox</h3>
+            <span class="rank-chip">VETERAN</span>
+          </div>
+          <div class="rank-value">Top Tier Grinder</div>
+          <p>Dominating competitive simulators, obbies, and anime battlegrounds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOBBIES -->
+    <section id="section-hobbies" class="view-section">
+      <div class="panel-header">
+        <span class="eyebrow">BEYOND THE SCREEN</span>
+        <h2>My Hobbies</h2>
+        <p>Things I enjoy doing when I'm not queuing ranked matches.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <h3>⚔️ Anime &amp; Manga</h3>
+          <p>Huge fan of action-packed shonen storylines, iconic transformations, and unforgettable soundtracks.</p>
+        </div>
+        <div class="glass-card">
+          <h3>💻 Building Websites</h3>
+          <p>Experimenting with custom domains, dark cyber aesthetics, and interactive web effects.</p>
+        </div>
+        <div class="glass-card">
+          <h3>🎧 Gaming &amp; Phonk / Lo-Fi</h3>
+          <p>Late-night ranked sessions backed by high-energy phonk beats and chill lo-fi mixes.</p>
+        </div>
+        <div class="glass-card">
+          <h3>🚀 Learning Tech</h3>
+          <p>Exploring how servers, DNS, Cloudflare, and Discord bots connect the internet together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONTACT ME (DISCORD WEBHOOK) -->
+    <section id="section-contact" class="view-section">
+      <div class="panel-header">
+        <span class="eyebrow">DIRECT DISCORD BRIDGE</span>
+        <h2>Contact Me</h2>
+        <p>Type your email and message below, then press <strong>Enter</strong> (or click Send) to forward it straight to my Discord server.</p>
+      </div>
+
+      <form id="discord-form" class="glass-card contact-form">
+        <div class="form-group">
+          <label for="sender-email">Your Email</label>
+          <input
+            type="email"
+            id="sender-email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="sender-message">Your Message <span class="hint">(Press Enter to send, Shift+Enter for new line)</span></label>
+          <textarea
+            id="sender-message"
+            rows="4"
+            placeholder="Yo Ichigo! Let's queue Valorant or talk about your site..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" id="send-btn" class="btn-primary full-width">
+          Send to Discord ⚡
+        </button>
+
+        <div id="form-status" class="form-status" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
