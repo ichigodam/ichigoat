@@ -16,14 +16,6 @@ const ogSongs = [
   { title: "My Heart", artist: "Different Heaven & EH!DE", videoId: "jK2aIUmmdP4", era: "OG Outro" }
 ];
 
-// Motivational Lines
-const quotes = [
-  "Every legend starts at level one—stay curious, keep grinding, and turn every setback into your next comeback.",
-  "Aim sharp, stay calm under pressure, and let your clutch plays speak louder than words.",
-  "Try new games, build cool things, and never stop leveling up.",
-  "Whether it's ranked or real life, never surrender a winnable round."
-];
-
 // Animated Cursors & Crosshairs Library (Valorant & Minecraft Focus)
 const cursorsLibrary = {
   "mc-sword": {
@@ -225,7 +217,6 @@ musicPlayBtn.addEventListener("click", toggleMusicPlay);
 heroMusicBtn.addEventListener("click", toggleMusicPlay);
 musicMuteBtn.addEventListener("click", toggleMusicMute);
 
-// Jukebox Modal & Song Search
 const musicModalOverlay = document.getElementById("music-modal-overlay");
 const ogPlaylistEl = document.getElementById("og-playlist");
 const songSearchForm = document.getElementById("song-search-form");
@@ -270,7 +261,6 @@ songSearchForm.addEventListener("submit", (e) => {
   const query = songSearchInput.value.trim();
   if (!query) return;
 
-  // Check if query matches one of the OG tracks first
   const localMatch = ogSongs.find(
     (s) => s.title.toLowerCase().includes(query.toLowerCase()) || s.artist.toLowerCase().includes(query.toLowerCase())
   );
@@ -280,7 +270,6 @@ songSearchForm.addEventListener("submit", (e) => {
     return;
   }
 
-  // Otherwise play top YouTube search result directly inside the player
   if (ytPlayer && typeof ytPlayer.loadPlaylist === "function") {
     activeVideoId = "custom-search";
     currentTrackTitle.textContent = query;
@@ -293,31 +282,42 @@ songSearchForm.addEventListener("submit", (e) => {
 });
 
 // =========================================================================
-// 4. SWIPE DOWN / WHEEL / KEYBOARD PAGE NAVIGATION
+// 4. 3D WARP SLIDE TRANSITIONS (SWIPE / WHEEL / KEYBOARD) — 5 SECTIONS
 // =========================================================================
-const sectionOrder = ["home", "games", "ranks", "hobbies", "socials", "contact"];
+const sectionOrder = ["home", "games", "ranks", "hobbies", "contact"];
 let currentSectionIndex = 0;
 let lastPageSwitchTime = 0;
 
 const viewSections = document.querySelectorAll(".view-section");
 const navItems = document.querySelectorAll(".nav-item[data-section]");
 const pageDots = document.querySelectorAll(".dot-btn[data-section]");
+const warpBeam = document.getElementById("warp-beam");
+
+function triggerWarpBeam(goingBackward) {
+  warpBeam.classList.remove("sweep-down", "sweep-up");
+  void warpBeam.offsetWidth;
+  warpBeam.classList.add(goingBackward ? "sweep-up" : "sweep-down");
+}
 
 function showSection(sectionId) {
   const newIndex = sectionOrder.indexOf(sectionId);
   if (newIndex === -1) return;
 
   const goingBackward = newIndex < currentSectionIndex;
+  const changed = newIndex !== currentSectionIndex;
   currentSectionIndex = newIndex;
 
+  if (changed) {
+    triggerWarpBeam(goingBackward);
+  }
+
   viewSections.forEach((sec) => {
-    sec.classList.remove("active", "slide-prev");
+    sec.classList.remove("active", "slide-next", "slide-prev");
   });
 
   const target = document.getElementById(`section-${sectionId}`);
   if (target) {
-    if (goingBackward) target.classList.add("slide-prev");
-    target.classList.add("active");
+    target.classList.add("active", goingBackward ? "slide-prev" : "slide-next");
   }
 
   navItems.forEach((item) => {
@@ -345,7 +345,6 @@ function goPrevSection() {
   showSection(sectionOrder[prevIdx]);
 }
 
-// Mouse Wheel / Trackpad Scroll Support
 window.addEventListener("wheel", (e) => {
   if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
   if (Math.abs(e.deltaY) < 35) return;
@@ -356,7 +355,6 @@ window.addEventListener("wheel", (e) => {
   }
 }, { passive: true });
 
-// Touch Swipe Support (Swipe Down or Swipe Up moves through pages)
 let touchStartY = 0;
 window.addEventListener("touchstart", (e) => {
   touchStartY = e.changedTouches[0].screenY;
@@ -367,15 +365,9 @@ window.addEventListener("touchend", (e) => {
   const touchEndY = e.changedTouches[0].screenY;
   const diffY = touchStartY - touchEndY;
   if (Math.abs(diffY) < 55) return;
-  // Both downward gesture and upward scroll-down gesture advance smoothly
-  if (diffY > 0) {
-    goNextSection();
-  } else {
-    goNextSection();
-  }
+  goNextSection();
 }, { passive: true });
 
-// Keyboard ArrowDown / ArrowUp Support
 window.addEventListener("keydown", (e) => {
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (e.key === "ArrowDown" || e.key === "PageDown") {
@@ -392,7 +384,7 @@ pageDots.forEach((dot) => {
 document.getElementById("swipe-next-cue").addEventListener("click", goNextSection);
 
 // =========================================================================
-// 5. SIDEBAR, THEME TOGGLE, CURSORS & SOCIALS
+// 5. SIDEBAR, THEME TOGGLE & CURSORS
 // =========================================================================
 const menuToggle = document.getElementById("menu-toggle");
 const closeMenu = document.getElementById("close-menu");
@@ -534,7 +526,7 @@ document.addEventListener("mousedown", () => {
 });
 
 document.getElementById("explore-games-btn").addEventListener("click", () => selectGame("valorant"));
-document.getElementById("open-socials-btn").addEventListener("click", () => showSection("socials"));
+document.getElementById("open-contact-btn").addEventListener("click", () => showSection("contact"));
 
 document.querySelectorAll(".module-tile[data-jump]").forEach((tile) => {
   tile.addEventListener("click", () => showSection(tile.dataset.jump));
@@ -546,19 +538,6 @@ document.getElementById("quick-crosshair-tile").addEventListener("click", () => 
   const nextKey = cursorKeys[cursorCycleIdx % cursorKeys.length];
   cursorCycleIdx++;
   applyCursor(nextKey);
-});
-
-// Socials Click-to-Copy
-const copyToast = document.getElementById("copy-toast");
-document.querySelectorAll("[data-copy]").forEach((el) => {
-  el.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const handle = el.dataset.copy;
-    const platform = el.dataset.platform;
-    navigator.clipboard.writeText(handle);
-    copyToast.textContent = `Copied ${platform} handle: ${handle} ✓`;
-    setTimeout(() => { copyToast.textContent = ""; }, 2600);
-  });
 });
 
 // Contact Me -> Discord Webhook

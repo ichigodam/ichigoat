@@ -130,6 +130,40 @@ body.custom-cursor-active * {
   height: 100%;
 }
 
+/* Electric Blue Warp Sweep Bar on Page Transition */
+.warp-beam {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3px;
+  top: 50%;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  box-shadow: 0 0 24px var(--accent), 0 0 48px var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.warp-beam.sweep-down {
+  animation: warpSweepDown 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.warp-beam.sweep-up {
+  animation: warpSweepUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes warpSweepDown {
+  0% { top: 0%; opacity: 0.95; transform: scaleX(0.4); }
+  50% { opacity: 1; transform: scaleX(1); }
+  100% { top: 100%; opacity: 0; transform: scaleX(0.4); }
+}
+
+@keyframes warpSweepUp {
+  0% { top: 100%; opacity: 0.95; transform: scaleX(0.4); }
+  50% { opacity: 1; transform: scaleX(1); }
+  100% { top: 0%; opacity: 0; transform: scaleX(0.4); }
+}
+
 @keyframes pulseAura {
   0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.75; }
   100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
@@ -422,13 +456,13 @@ body.custom-cursor-active * {
   border-radius: 999px;
   border: 1.5px solid var(--accent);
   background: transparent;
-  transition: all 0.25s ease;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dot-btn.active {
-  height: 26px;
+  height: 28px;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+  box-shadow: 0 0 14px var(--accent);
 }
 
 /* OG Jukebox & Search Modal */
@@ -729,38 +763,85 @@ body.custom-cursor-active * {
   margin-bottom: 4px;
 }
 
-/* Main Content & Page Transition Animations */
+/* Main Content & 3D Perspective Warp Page Transitions */
 .main-content {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 112px 34px 54px;
+  perspective: 1200px;
 }
 
 .view-section {
   display: none;
   width: 100%;
   max-width: 960px;
+  transform-style: preserve-3d;
 }
 
 .view-section.active {
   display: block;
-  animation: pageSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Forward Slide + 3D Unfold + Blur-to-Crisp */
+.view-section.active.slide-next {
+  animation: warpSlideNext 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Backward Slide + 3D Unfold + Blur-to-Crisp */
 .view-section.active.slide-prev {
-  animation: pageSlideDown 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: warpSlidePrev 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes pageSlideIn {
-  from { opacity: 0; transform: translateY(28px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* Staggered Entrance for Child Elements Inside Active Page */
+.view-section.active .stagger-item {
+  opacity: 0;
+  animation: staggerReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes pageSlideDown {
-  from { opacity: 0; transform: translateY(-28px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.view-section.active .stagger-item:nth-child(1) { animation-delay: 0.04s; }
+.view-section.active .stagger-item:nth-child(2) { animation-delay: 0.1s; }
+.view-section.active .stagger-item:nth-child(3) { animation-delay: 0.16s; }
+.view-section.active .stagger-item:nth-child(4) { animation-delay: 0.22s; }
+.view-section.active .stagger-item:nth-child(5) { animation-delay: 0.28s; }
+.view-section.active .stagger-item:nth-child(6) { animation-delay: 0.34s; }
+
+@keyframes warpSlideNext {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(56px) scale(0.94) rotateX(-8deg);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes warpSlidePrev {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-56px) scale(0.94) rotateX(8deg);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes staggerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeIn {
@@ -1171,111 +1252,6 @@ body.custom-cursor-active * {
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.55;
-}
-
-/* Socials Section */
-.socials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
-}
-
-.social-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-align: left;
-  width: 100%;
-  color: var(--text-main);
-}
-
-.social-icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.discord-bg {
-  background: rgba(88, 101, 242, 0.18);
-  color: #5865F2;
-  border: 1px solid rgba(88, 101, 242, 0.4);
-}
-
-.snap-bg {
-  background: rgba(250, 204, 21, 0.2);
-  color: #eab308;
-  border: 1px solid rgba(250, 204, 21, 0.45);
-}
-
-.insta-bg {
-  background: rgba(236, 72, 153, 0.18);
-  color: #ec4899;
-  border: 1px solid rgba(236, 72, 153, 0.4);
-}
-
-.social-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.social-platform {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--accent);
-}
-
-.social-handle {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.social-action {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.social-btns-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.direct-link-pill {
-  text-decoration: none;
-  background: var(--accent);
-  color: #020814;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 8px;
-}
-
-.copy-mini-pill {
-  background: var(--accent-soft);
-  border: 1px solid var(--glass-border);
-  color: var(--text-main);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 8px;
-}
-
-.copy-mini-pill:hover {
-  border-color: var(--accent);
-}
-
-.copy-toast {
-  text-align: center;
-  margin-top: 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.88rem;
-  color: var(--accent);
-  min-height: 24px;
 }
 
 /* Contact Form */
