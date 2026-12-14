@@ -1,3 +1,6 @@
-# Ichigo's World (`ichigoat.xyz`) — v7
+# Ichigo's World (`ichigoat.xyz`) — v8
 
-Multi-theme cyber personal gaming site (Black & Blue, Black & Green, Black & Violet, Black & Crimson, Clean White) with sideways scroll-reactive kinetic rails (`GAMEEEEEE WINNN`), pre-wired Discord Webhook ticket alerts, visitor local + global UTC clock, OG era jukebox with search, and Valorant (`HisJett#goats`) & Minecraft (`Alern`) profiles.
+- **Public Site**: `https://ichigoat.xyz` (visitors only see `+ Open New Ticket` and `🔍 Track / Reply to Ticket`).
+- **Private Admin URL**: `https://ichigoat.xyz/#ichigo-admin` (or `https://ichigoat.xyz/?ichigo=admin`) protected by your Admin Key (`Sandeep123$`).
+- **Anti-Spam Ticket Cooldowns**: 45-second cooldown between opening new tickets and 15-second cooldown between follow-up replies.
+- **Sideways Kinetic Rails**: Displays `ichigoat.xyz` exclusively on both left and right vertical edges.

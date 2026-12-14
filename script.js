@@ -1,10 +1,14 @@
 // =========================================================================
-// 1. DISCORD WEBHOOK & ADMIN CONFIGURATION (PRE-WIRED FOR ICHIGOAT.XYZ)
+// 1. DISCORD WEBHOOK, ADMIN KEY & ANTI-SPAM COOLDOWN CONFIGURATION
 // =========================================================================
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7";
 
-// Admin PIN to unlock "Ichigo Admin Panel" on your website
-const ICHIGO_ADMIN_PIN = "ichigo2026";
+// Private Admin Key required when opening your secret URL (#ichigo-admin or ?ichigo=admin)
+const ICHIGO_ADMIN_KEY = "Sandeep123$";
+
+// Cooldown durations (in seconds) for visitors creating tickets and sending replies
+const NEW_TICKET_COOLDOWN_SEC = 45;
+const REPLY_COOLDOWN_SEC = 15;
 
 // Optional shared JSON endpoint for cross-device ticket sync
 const SHARED_TICKETS_API_URL = "";
@@ -287,12 +291,13 @@ songSearchForm.addEventListener("submit", (e) => {
 });
 
 // =========================================================================
-// 4. 3D WARP SLIDE + SIDEWAYS KINETIC MARQUEE ANIMATION ("GAMEEEEEE WINNN")
+// 4. 3D WARP SLIDE + SIDEWAYS KINETIC RAILS ("ichigoat.xyz" ONLY) + SECRET ROUTE
 // =========================================================================
 const sectionOrder = ["home", "games", "ranks", "hobbies", "contact"];
 let currentSectionIndex = 0;
 let lastPageSwitchTime = 0;
 let railOffset = 0;
+let isSecretAdminRouteActive = false;
 
 const viewSections = document.querySelectorAll(".view-section");
 const navItems = document.querySelectorAll(".nav-item[data-section]");
@@ -301,14 +306,6 @@ const warpBeam = document.getElementById("warp-beam");
 const railLeftTrack = document.getElementById("rail-track-left");
 const railRightTrack = document.getElementById("rail-track-right");
 const sideRails = document.querySelectorAll(".side-rail");
-
-const railPhrasesBySection = {
-  home: "GAMEEEEEE WINNN // ICHIGO'S WORLD // CLUTCH OR KICK // HISJETT#GOATS // ALERN // ",
-  games: "GAMEEEEEE WINNN // VALORANT & MINECRAFT // DIAMOND SWORD // JETT KUNAI // ",
-  ranks: "GAMEEEEEE WINNN // PEAK RANK GRIND // ASCENDANT & PVP PRO // NEVER SURRENDER // ",
-  hobbies: "GAMEEEEEE WINNN // ANIME // GAMING // WEB DESIGN // ALAN WALKER VIBES // ",
-  contact: "GAMEEEEEE WINNN // DIRECT TICKET DESK // ICHIGOAT.XYZ // PING DISCORD // "
-};
 
 function animateSideRails(direction) {
   railOffset += direction * 75;
@@ -328,7 +325,17 @@ function triggerWarpBeam(goingBackward) {
   warpBeam.classList.add(goingBackward ? "sweep-up" : "sweep-down");
 }
 
+function openSecretAdminPage() {
+  isSecretAdminRouteActive = true;
+  viewSections.forEach((sec) => sec.classList.remove("active", "slide-next", "slide-prev"));
+  const secretSec = document.getElementById("section-ichigo-secret");
+  if (secretSec) secretSec.classList.add("active", "slide-next");
+  navItems.forEach((item) => item.classList.remove("active"));
+  pageDots.forEach((dot) => dot.classList.remove("active"));
+}
+
 function showSection(sectionId) {
+  isSecretAdminRouteActive = false;
   const newIndex = sectionOrder.indexOf(sectionId);
   if (newIndex === -1) return;
 
@@ -339,8 +346,6 @@ function showSection(sectionId) {
   if (changed) {
     triggerWarpBeam(goingBackward);
     animateSideRails(goingBackward ? -1 : 1);
-    const phrase = railPhrasesBySection[sectionId] || railPhrasesBySection.home;
-    railLeftTrack.innerHTML = `<span>${phrase}</span><span>${phrase}</span>`;
   }
 
   viewSections.forEach((sec) => {
@@ -361,10 +366,26 @@ function showSection(sectionId) {
   });
 }
 
-// Always land cleanly on the Home Page on load
-showSection("home");
+// Check if URL is Ichigo's private admin URL (#ichigo-admin or ?ichigo=admin)
+function checkInitialRoute() {
+  const hash = window.location.hash.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  if (hash === "#ichigo-admin" || params.get("ichigo") === "admin") {
+    openSecretAdminPage();
+  } else {
+    showSection("home");
+  }
+}
+checkInitialRoute();
+window.addEventListener("hashchange", checkInitialRoute);
+
+document.getElementById("admin-exit-home-btn").addEventListener("click", () => {
+  history.replaceState(null, "", window.location.pathname);
+  showSection("home");
+});
 
 function goNextSection() {
+  if (isSecretAdminRouteActive) return;
   const now = Date.now();
   if (now - lastPageSwitchTime < 550) return;
   lastPageSwitchTime = now;
@@ -373,6 +394,7 @@ function goNextSection() {
 }
 
 function goPrevSection() {
+  if (isSecretAdminRouteActive) return;
   const now = Date.now();
   if (now - lastPageSwitchTime < 550) return;
   lastPageSwitchTime = now;
@@ -381,6 +403,7 @@ function goPrevSection() {
 }
 
 window.addEventListener("wheel", (e) => {
+  if (isSecretAdminRouteActive) return;
   if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
   if (e.target.closest(".chat-feed, .admin-ticket-list")) return;
   if (Math.abs(e.deltaY) < 35) return;
@@ -397,6 +420,7 @@ window.addEventListener("touchstart", (e) => {
 }, { passive: true });
 
 window.addEventListener("touchend", (e) => {
+  if (isSecretAdminRouteActive) return;
   if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
   if (e.target.closest(".chat-feed, .admin-ticket-list")) return;
   const touchEndY = e.changedTouches[0].screenY;
@@ -410,6 +434,7 @@ window.addEventListener("touchend", (e) => {
 }, { passive: true });
 
 window.addEventListener("keydown", (e) => {
+  if (isSecretAdminRouteActive) return;
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (e.key === "ArrowDown" || e.key === "PageDown") {
     goNextSection();
@@ -419,7 +444,10 @@ window.addEventListener("keydown", (e) => {
 });
 
 pageDots.forEach((dot) => {
-  dot.addEventListener("click", () => showSection(dot.dataset.section));
+  dot.addEventListener("click", () => {
+    if (isSecretAdminRouteActive) history.replaceState(null, "", window.location.pathname);
+    showSection(dot.dataset.section);
+  });
 });
 
 document.getElementById("swipe-next-cue").addEventListener("click", goNextSection);
@@ -433,15 +461,13 @@ const themeValues = ["black-blue", "black-green", "black-purple", "black-crimson
 function setTheme(theme) {
   const validTheme = themeValues.includes(theme) ? theme : "black-blue";
   document.documentElement.setAttribute("data-theme", validTheme);
-  localStorage.setItem("ichigo-theme-v7", validTheme);
+  localStorage.setItem("ichigo-theme-v8", validTheme);
   themeSelect.value = validTheme;
 }
 
-setTheme(localStorage.getItem("ichigo-theme-v7") || "black-blue");
+setTheme(localStorage.getItem("ichigo-theme-v8") || "black-blue");
 
-themeSelect.addEventListener("change", (e) => {
-  setTheme(e.target.value);
-});
+themeSelect.addEventListener("change", (e) => setTheme(e.target.value));
 
 document.getElementById("quick-theme-tile").addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
@@ -485,6 +511,7 @@ gamesToggle.addEventListener("click", () => {
 
 navItems.forEach((item) => {
   item.addEventListener("click", () => {
+    if (isSecretAdminRouteActive) history.replaceState(null, "", window.location.pathname);
     const section = item.dataset.section;
     showSection(section);
     if (section !== "games") closeSidebar();
@@ -574,10 +601,13 @@ document.querySelectorAll(".module-tile[data-jump]").forEach((tile) => {
 });
 
 // =========================================================================
-// 6. FULL TICKET SYSTEM (CREATE, VISITOR REPLY, ICHIGO ADMIN REPLY & CLOSE)
+// 6. FULL TICKET SYSTEM WITH ANTI-SPAM COOLDOWNS + SECRET ADMIN CONSOLE
 // =========================================================================
 const TICKETS_STORAGE_KEY = "ichigo_support_tickets_v1";
 const MY_TICKET_IDS_KEY = "ichigo_my_ticket_ids_v1";
+const COOLDOWN_CREATE_KEY = "ichigo_cd_create_until";
+const COOLDOWN_REPLY_KEY = "ichigo_cd_reply_until";
+
 let selectedAdminTicketId = null;
 let activeVisitorTicketId = null;
 let isAdminUnlocked = false;
@@ -588,6 +618,16 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function getRemainingCooldown(storageKey) {
+  const until = Number(localStorage.getItem(storageKey) || 0);
+  const diff = Math.ceil((until - Date.now()) / 1000);
+  return diff > 0 ? diff : 0;
+}
+
+function setCooldown(storageKey, seconds) {
+  localStorage.setItem(storageKey, String(Date.now() + seconds * 1000));
 }
 
 async function loadTickets() {
@@ -668,6 +708,36 @@ async function notifyDiscordTicket(ticket, eventLabel, latestText) {
   }
 }
 
+// Live Cooldown Ticker for Buttons
+setInterval(() => {
+  const createBtn = document.getElementById("create-ticket-btn");
+  if (createBtn) {
+    const remCreate = getRemainingCooldown(COOLDOWN_CREATE_KEY);
+    if (remCreate > 0) {
+      createBtn.disabled = true;
+      createBtn.textContent = `Cooldown: Wait ${remCreate}s before opening another ticket`;
+    } else if (createBtn.textContent.startsWith("Cooldown:")) {
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Ticket & Notify Ichigo ⚡";
+    }
+  }
+
+  const replyBtn = document.getElementById("visitor-reply-submit-btn");
+  const replyNotice = document.getElementById("visitor-reply-cooldown");
+  if (replyBtn) {
+    const remReply = getRemainingCooldown(COOLDOWN_REPLY_KEY);
+    if (remReply > 0) {
+      replyBtn.disabled = true;
+      replyBtn.textContent = `Wait ${remReply}s`;
+      if (replyNotice) replyNotice.textContent = `Anti-spam cooldown active (${remReply}s remaining)...`;
+    } else if (replyBtn.disabled) {
+      replyBtn.disabled = false;
+      replyBtn.textContent = "Send Reply";
+      if (replyNotice) replyNotice.textContent = "";
+    }
+  }
+}, 500);
+
 const ticketTabs = document.querySelectorAll(".ticket-tab[data-tview]");
 const ticketPanels = document.querySelectorAll(".ticket-panel");
 
@@ -675,7 +745,6 @@ function switchTicketTab(viewName) {
   ticketTabs.forEach((t) => t.classList.toggle("active", t.dataset.tview === viewName));
   ticketPanels.forEach((p) => p.classList.toggle("active", p.id === `tview-${viewName}`));
   if (viewName === "lookup") renderRecentTicketChips();
-  if (viewName === "admin" && isAdminUnlocked) renderAdminDashboard();
 }
 
 ticketTabs.forEach((tab) => {
@@ -687,6 +756,13 @@ const createStatus = document.getElementById("create-status");
 
 createTicketForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const rem = getRemainingCooldown(COOLDOWN_CREATE_KEY);
+  if (rem > 0) {
+    createStatus.className = "form-status error";
+    createStatus.textContent = `Please wait ${rem}s before opening a new ticket.`;
+    return;
+  }
+
   const name = document.getElementById("ticket-name").value.trim();
   const email = document.getElementById("ticket-email").value.trim();
   const topic = document.getElementById("ticket-topic").value;
@@ -717,11 +793,9 @@ createTicketForm.addEventListener("submit", async (e) => {
   await saveTickets(tickets);
   addMyTicketId(ticketId);
   await notifyDiscordTicket(newTicket, "New Support Ticket Opened", message);
+  setCooldown(COOLDOWN_CREATE_KEY, NEW_TICKET_COOLDOWN_SEC);
 
   createTicketForm.reset();
-  btn.disabled = false;
-  btn.textContent = "Create Ticket & Notify Ichigo ⚡";
-
   createStatus.className = "form-status success";
   createStatus.innerHTML = `Ticket <strong>${ticketId}</strong> created & sent to Ichigo's Discord!`;
 
@@ -781,6 +855,8 @@ async function openVisitorTicket(ticketId) {
     </div>
   `).join("");
 
+  const remReply = getRemainingCooldown(COOLDOWN_REPLY_KEY);
+
   const replyControls = ticket.status === "closed"
     ? `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
          <span style="color:#f87171; font-size:0.85rem;">This ticket has been closed.</span>
@@ -788,8 +864,11 @@ async function openVisitorTicket(ticketId) {
        </div>`
     : `<form id="visitor-reply-form" class="reply-bar">
          <input type="text" id="visitor-reply-input" placeholder="Write a follow-up message..." required />
-         <button type="submit" class="btn-primary">Send Reply</button>
-       </form>`;
+         <button type="submit" id="visitor-reply-submit-btn" class="btn-primary" ${remReply > 0 ? "disabled" : ""}>
+           ${remReply > 0 ? `Wait ${remReply}s` : "Send Reply"}
+         </button>
+       </form>
+       <div id="visitor-reply-cooldown" class="cooldown-notice">${remReply > 0 ? `Anti-spam cooldown active (${remReply}s remaining)...` : ""}</div>`;
 
   container.innerHTML = `
     <div class="thread-header">
@@ -810,8 +889,12 @@ async function openVisitorTicket(ticketId) {
   if (replyForm) {
     replyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const rem = getRemainingCooldown(COOLDOWN_REPLY_KEY);
+      if (rem > 0) return;
+
       const text = document.getElementById("visitor-reply-input").value.trim();
       if (!text) return;
+
       const all = await loadTickets();
       const target = all.find((t) => t.id === ticket.id);
       if (!target) return;
@@ -820,6 +903,7 @@ async function openVisitorTicket(ticketId) {
       if (target.status === "replied") target.status = "open";
       await saveTickets(all);
       await notifyDiscordTicket(target, "Visitor Replied to Ticket", text);
+      setCooldown(COOLDOWN_REPLY_KEY, REPLY_COOLDOWN_SEC);
       openVisitorTicket(target.id);
     });
   }
@@ -827,6 +911,8 @@ async function openVisitorTicket(ticketId) {
   const reopenBtn = document.getElementById("visitor-reopen-btn");
   if (reopenBtn) {
     reopenBtn.addEventListener("click", async () => {
+      const rem = getRemainingCooldown(COOLDOWN_REPLY_KEY);
+      if (rem > 0) return;
       const all = await loadTickets();
       const target = all.find((t) => t.id === ticket.id);
       if (!target) return;
@@ -835,19 +921,20 @@ async function openVisitorTicket(ticketId) {
       target.messages.push({ sender: "visitor", author: target.name, text: "Reopened the ticket.", time: nowStr });
       await saveTickets(all);
       await notifyDiscordTicket(target, "Ticket Reopened by Visitor", "Visitor reopened this ticket.");
+      setCooldown(COOLDOWN_REPLY_KEY, REPLY_COOLDOWN_SEC);
       openVisitorTicket(target.id);
     });
   }
 }
 
 // =========================================================================
-// 7. ICHIGO ADMIN PANEL
+// 7. PRIVATE SECRET ADMIN PORTAL (KEY: Sandeep123$)
 // =========================================================================
 document.getElementById("admin-login-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const pin = document.getElementById("admin-pin-input").value.trim();
+  const key = document.getElementById("admin-pin-input").value.trim();
   const statusEl = document.getElementById("admin-login-status");
-  if (pin === ICHIGO_ADMIN_PIN) {
+  if (key === ICHIGO_ADMIN_KEY) {
     isAdminUnlocked = true;
     document.getElementById("admin-lock-box").style.display = "none";
     document.getElementById("admin-dashboard").style.display = "block";
@@ -855,7 +942,7 @@ document.getElementById("admin-login-form").addEventListener("submit", (e) => {
     renderAdminDashboard();
   } else {
     statusEl.className = "form-status error";
-    statusEl.textContent = "Incorrect Admin PIN.";
+    statusEl.textContent = "Access Denied: Invalid Admin Key.";
   }
 });
 

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <!-- Layered Cyber Workspace Background -->
@@ -19,17 +19,17 @@
     <canvas id="particle-canvas"></canvas>
   </div>
 
-  <!-- Sideways Animated Kinetic Marquee Rails (React to Scroll / Swipe Up & Down) -->
+  <!-- Sideways Animated Kinetic Marquee Rails ("ichigoat.xyz" only) -->
   <div class="side-rail rail-left" aria-hidden="true">
     <div class="rail-track" id="rail-track-left">
-      <span>GAMEEEEEE WINNN // CLUTCH OR KICK // ICHIGO'S WORLD // HISJETT#GOATS // ALERN // </span>
-      <span>GAMEEEEEE WINNN // CLUTCH OR KICK // ICHIGO'S WORLD // HISJETT#GOATS // ALERN // </span>
+      <span>ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; </span>
+      <span>ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; </span>
     </div>
   </div>
   <div class="side-rail rail-right" aria-hidden="true">
     <div class="rail-track" id="rail-track-right">
-      <span>LEVEL UP // ZERO LIMITS // VALORANT &amp; MINECRAFT // ICHIGOAT.XYZ // GG EZ // </span>
-      <span>LEVEL UP // ZERO LIMITS // VALORANT &amp; MINECRAFT // ICHIGOAT.XYZ // GG EZ // </span>
+      <span>ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; </span>
+      <span>ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; ichigoat.xyz &nbsp;&nbsp; </span>
     </div>
   </div>
 
@@ -94,7 +94,7 @@
         </select>
       </div>
 
-      <!-- Multi-Background Theme Selector (Black & Blue, Black & Green, Cyber Purple, Crimson, White) -->
+      <!-- Multi-Background Theme Selector -->
       <div class="hud-control">
         <label for="theme-select" class="sr-only">Background Theme</label>
         <select id="theme-select" class="hud-select theme-select" title="Switch Background Palette">
@@ -108,7 +108,7 @@
     </div>
   </header>
 
-  <!-- Right-Side Vertical Section Progress Dots (5 Pages) -->
+  <!-- Right-Side Vertical Section Progress Dots (5 Public Pages) -->
   <div class="page-dots" id="page-dots" aria-label="Page Navigation Dots">
     <button class="dot-btn active" data-section="home" title="01 / Home"></button>
     <button class="dot-btn" data-section="games" title="02 / Games"></button>
@@ -201,7 +201,7 @@
     </div>
   </aside>
 
-  <!-- Main Workspace Viewport (Always lands on Home Page) -->
+  <!-- Main Workspace Viewport (Always lands on Home Page unless secret admin route is opened) -->
   <main class="main-content" id="swipe-viewport">
     <!-- SECTION 01: HERO & INTRO -->
     <section id="section-home" class="view-section active">
@@ -398,18 +398,17 @@
       </div>
     </section>
 
-    <!-- SECTION 05: LIVE TICKET SYSTEM (VISITOR + ICHIGO STAFF PANEL) -->
+    <!-- SECTION 05: PUBLIC TICKET DESK (ADMIN PANEL HIDDEN FROM PUBLIC VIEW) -->
     <section id="section-contact" class="view-section">
       <div class="panel-header stagger-item">
         <span class="eyebrow">05 / LIVE SUPPORT &amp; DIRECT TICKETS</span>
         <h2>Ticket Desk</h2>
-        <p>Open a ticket to chat with me, check replies using your Ticket ID, or sign into Ichigo Admin to reply and close tickets.</p>
+        <p>Open a ticket to chat with me or track replies using your Ticket ID.</p>
       </div>
 
       <div class="ticket-tabs stagger-item">
         <button type="button" class="ticket-tab active" data-tview="create">+ Open New Ticket</button>
         <button type="button" class="ticket-tab" data-tview="lookup">🔍 Track / Reply to Ticket</button>
-        <button type="button" class="ticket-tab" data-tview="admin">🛡️ Ichigo Admin Panel</button>
       </div>
 
       <!-- VIEW A: CREATE NEW TICKET -->
@@ -470,40 +469,49 @@
           <div id="visitor-thread-container"></div>
         </div>
       </div>
+    </section>
 
-      <!-- VIEW C: ICHIGO ADMIN PANEL -->
-      <div id="tview-admin" class="ticket-panel stagger-item">
-        <div class="glass-card ticket-box">
-          <div id="admin-lock-box">
-            <span class="eyebrow">OWNER ACCESS ONLY</span>
-            <h3 style="margin-bottom: 8px;">Ichigo Admin Console</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
-              Enter your admin PIN (<code>ichigo2026</code>) to view all tickets, reply as Ichigo, close, reopen, or delete tickets.
-            </p>
-            <form id="admin-login-form" class="song-search-bar">
-              <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN..." required />
-              <button type="submit" class="btn-primary">Unlock Console</button>
-            </form>
-            <div id="admin-login-status" class="form-status"></div>
+    <!-- PRIVATE SECRET ROUTE SECTION: ONLY ACCESSIBLE VIA #ichigo-admin OR ?ichigo=admin -->
+    <section id="section-ichigo-secret" class="view-section">
+      <div class="panel-header stagger-item">
+        <span class="eyebrow">RESTRICTED // PRIVATE OWNER PORTAL</span>
+        <h2>Ichigo's Command Center</h2>
+        <p>Private staff console accessible only via your secret URL.</p>
+      </div>
+
+      <div class="glass-card ticket-box stagger-item">
+        <!-- Admin Key Gate -->
+        <div id="admin-lock-box">
+          <span class="eyebrow">AUTHENTICATION REQUIRED</span>
+          <h3 style="margin-bottom: 8px;">Enter Admin Key</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Enter your private Admin Key to unlock all tickets, reply as Ichigo, or close tickets.
+          </p>
+          <form id="admin-login-form" class="song-search-bar">
+            <input type="password" id="admin-pin-input" placeholder="Enter Admin Key..." autocomplete="off" required />
+            <button type="submit" class="btn-primary">Unlock Console</button>
+          </form>
+          <div id="admin-login-status" class="form-status"></div>
+        </div>
+
+        <!-- Unlocked Admin Dashboard -->
+        <div id="admin-dashboard" style="display: none;">
+          <div class="admin-topbar">
+            <div>
+              <span class="eyebrow">AUTHENTICATED // ICHIGO</span>
+              <h3>All Support Tickets (<span id="admin-ticket-count">0</span>)</h3>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="admin-exit-home-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">← Exit to Public Site</button>
+              <button type="button" id="admin-refresh-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">↻ Refresh</button>
+              <button type="button" id="admin-logout-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">Lock 🔒</button>
+            </div>
           </div>
 
-          <div id="admin-dashboard" style="display: none;">
-            <div class="admin-topbar">
-              <div>
-                <span class="eyebrow">STAFF MODE ACTIVE</span>
-                <h3>All Support Tickets (<span id="admin-ticket-count">0</span>)</h3>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <button type="button" id="admin-refresh-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">↻ Refresh</button>
-                <button type="button" id="admin-logout-btn" class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;">Lock 🔒</button>
-              </div>
-            </div>
-
-            <div class="admin-split">
-              <div id="admin-ticket-list" class="admin-ticket-list"></div>
-              <div id="admin-thread-view" class="admin-thread-view">
-                <p class="empty-hint">Select any ticket on the left to read messages, reply as Ichigo, or close it.</p>
-              </div>
+          <div class="admin-split">
+            <div id="admin-ticket-list" class="admin-ticket-list"></div>
+            <div id="admin-thread-view" class="admin-thread-view">
+              <p class="empty-hint">Select any ticket on the left to read messages, reply as Ichigo, or close it.</p>
             </div>
           </div>
         </div>
@@ -511,6 +519,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

@@ -199,7 +199,7 @@ body.custom-cursor-active * {
 }
 
 /* =========================================================================
-   SIDEWAYS KINETIC TYPOGRAPHY RAILS ("GAMEEEEEE WINNN // ...")
+   SIDEWAYS KINETIC TYPOGRAPHY RAILS ("ichigoat.xyz" ONLY)
    ========================================================================= */
 .side-rail {
   position: fixed;
@@ -212,7 +212,7 @@ body.custom-cursor-active * {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  opacity: 0.42;
+  opacity: 0.44;
   transition: opacity 0.25s ease;
 }
 
@@ -232,7 +232,7 @@ body.custom-cursor-active * {
   writing-mode: vertical-rl;
   white-space: nowrap;
   font-family: 'Orbitron', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 900;
   letter-spacing: 3px;
   color: var(--accent);
@@ -1097,9 +1097,13 @@ body.custom-cursor-active * {
   color: #ffffff;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
   opacity: 0.94;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
 }
 
 .btn-ghost {
@@ -1580,6 +1584,14 @@ body.custom-cursor-active * {
 
 .reply-bar input:focus {
   border-color: var(--accent);
+}
+
+.cooldown-notice {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin-top: 8px;
+  min-height: 18px;
 }
 
 /* Admin Panel Layout */
