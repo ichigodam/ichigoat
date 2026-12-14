@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <!-- Layered Black & Electric Blue Cyber Workspace Background -->
@@ -25,10 +25,10 @@
     <div id="cursor-ring" class="cursor-ring"></div>
   </div>
 
-  <!-- Hidden YouTube Player for "Faded" by Alan Walker (Official Audio/Video) -->
+  <!-- Hidden YouTube Player for OG Songs & Search -->
   <div id="yt-music-host" class="sr-only" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar (Kazya-inspired modular workspace HUD) -->
+  <!-- Top Navigation Bar -->
   <header class="top-hud">
     <div class="hud-left">
       <button id="menu-toggle" class="hud-btn menu-toggle" aria-label="Open Menu" aria-expanded="false">
@@ -40,25 +40,28 @@
         <span>MENU</span>
       </button>
 
-      <div class="live-pill">
+      <!-- Live Visitor Local Time + UTC Global Clock -->
+      <div class="live-pill" title="Showing your local time and global UTC time">
         <span class="pulse-dot"></span>
         <span>ichigoat.xyz</span>
-        <span class="mono-dim" id="live-clock">00:00:00</span>
+        <span class="mono-dim" id="local-clock">00:00:00</span>
+        <span class="mono-dim utc-badge" id="utc-clock">UTC 00:00</span>
       </div>
     </div>
 
     <div class="hud-right">
-      <!-- Music Pill: Alan Walker - Faded -->
-      <div class="music-pill" title="Background Track: Alan Walker - Faded">
+      <!-- Music Pill with OG Era Track Switcher + Search Trigger -->
+      <div class="music-pill" title="OG Era Music Player">
         <div class="eq-bars paused" id="eq-bars" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
         <div class="track-info">
-          <span class="track-title">Faded</span>
-          <span class="track-artist">Alan Walker</span>
+          <span class="track-title" id="current-track-title">Faded</span>
+          <span class="track-artist" id="current-track-artist">Alan Walker</span>
         </div>
-        <button id="music-play-btn" class="mini-hud-btn" aria-label="Play or Pause Faded" title="Play / Pause">▶</button>
-        <button id="music-mute-btn" class="mini-hud-btn" aria-label="Mute or Unmute Faded" title="Mute / Unmute">🔊</button>
+        <button id="music-play-btn" class="mini-hud-btn" aria-label="Play or Pause" title="Play / Pause">▶</button>
+        <button id="music-mute-btn" class="mini-hud-btn" aria-label="Mute or Unmute" title="Mute / Unmute">🔊</button>
+        <button id="open-music-modal-btn" class="mini-hud-btn search-music-btn" aria-label="Choose or Search Songs" title="OG Playlist & Song Search">🔍</button>
       </div>
 
       <!-- Crosshair / Weapon Selector Dropdown -->
@@ -71,8 +74,6 @@
           <option value="val-crosshair">Crosshair: Ice Blue (+)</option>
           <option value="dot-crosshair">Crosshair: Azure Dot (•)</option>
           <option value="spin-reticle">Crosshair: Cyber Reticle ⌖</option>
-          <option value="ff-deagle">FF: Desert Eagle 🔫</option>
-          <option value="bgmi-pan">BGMI: Golden Pan 🍳</option>
         </select>
       </div>
 
@@ -83,6 +84,44 @@
       </button>
     </div>
   </header>
+
+  <!-- Right-Side Vertical Section Progress Dots -->
+  <div class="page-dots" id="page-dots" aria-label="Page Navigation Dots">
+    <button class="dot-btn active" data-section="home" title="01 / Home"></button>
+    <button class="dot-btn" data-section="games" title="02 / Games"></button>
+    <button class="dot-btn" data-section="ranks" title="03 / Peak Ranks"></button>
+    <button class="dot-btn" data-section="hobbies" title="04 / Hobbies"></button>
+    <button class="dot-btn" data-section="socials" title="05 / Socials"></button>
+    <button class="dot-btn" data-section="contact" title="06 / Contact"></button>
+  </div>
+
+  <!-- OG Songs & Search Modal -->
+  <div id="music-modal-overlay" class="modal-overlay">
+    <div class="music-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="music-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">OG GAMING ERA JUKEBOX</span>
+          <h3 id="music-modal-title">Pick an OG Track or Search Any Song</h3>
+        </div>
+        <button id="close-music-modal" class="close-btn" aria-label="Close Jukebox">✕</button>
+      </div>
+
+      <!-- Search Bar for Any Song -->
+      <form id="song-search-form" class="song-search-bar">
+        <input
+          type="text"
+          id="song-search-input"
+          placeholder="Search any song or artist (e.g., Spectre, On & On, Cradles)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary">Search &amp; Play</button>
+      </form>
+      <div id="song-search-status" class="search-status"></div>
+
+      <!-- Curated Goated OG Era Playlist -->
+      <div class="og-playlist" id="og-playlist"></div>
+    </div>
+  </div>
 
   <!-- Sidebar Overlay -->
   <div id="sidebar-overlay" class="sidebar-overlay"></div>
@@ -103,7 +142,7 @@
         <span>Home &amp; Intro</span>
       </button>
 
-      <!-- Games Submenu -->
+      <!-- Games Submenu (Valorant & Minecraft Only) -->
       <div class="nav-group">
         <button id="games-toggle" class="nav-item has-submenu" data-section="games" aria-expanded="true">
           <span class="nav-num">02</span>
@@ -116,15 +155,6 @@
           </button>
           <button class="sub-item" data-game="minecraft">
             <span class="sub-tag">MC</span> Minecraft
-          </button>
-          <button class="sub-item" data-game="freefire">
-            <span class="sub-tag">FF</span> Free Fire
-          </button>
-          <button class="sub-item" data-game="bgmi">
-            <span class="sub-tag">BGMI</span> BGMI
-          </button>
-          <button class="sub-item" data-game="roblox">
-            <span class="sub-tag">RBX</span> Roblox
           </button>
         </div>
       </div>
@@ -151,17 +181,17 @@
     </nav>
 
     <div class="sidebar-footer">
-      <div class="mono-footer">NOW PLAYING // FADED</div>
-      <p>Use the top bar to play/mute Alan Walker, switch themes, or equip crosshairs.</p>
+      <div class="mono-footer" id="tz-footer">TIMEZONE // DETECTING...</div>
+      <p>Scroll down, swipe up/down, or use arrow keys to switch pages smoothly.</p>
     </div>
   </aside>
 
   <!-- Main Workspace Viewport -->
-  <main class="main-content">
+  <main class="main-content" id="swipe-viewport">
     <!-- SECTION 01: HERO & INTRO -->
     <section id="section-home" class="view-section active">
       <div class="hero-card">
-        <div class="workspace-tag">01 / WORKSPACE • BLACK &amp; BLUE EDITION</div>
+        <div class="workspace-tag">01 / WORKSPACE • BLACK &amp; ELECTRIC BLUE</div>
         <h1 class="glow-title">Ichigo's world</h1>
 
         <p class="intro-bio">
@@ -175,11 +205,11 @@
         <div class="hero-actions">
           <button class="btn-primary" id="explore-games-btn">02 / My Games &amp; IDs</button>
           <button class="btn-ghost" id="hero-music-btn">🎵 Play Faded</button>
+          <button class="btn-ghost" id="hero-jukebox-btn">🎧 OG Songs &amp; Search</button>
           <button class="btn-ghost" id="open-socials-btn">05 / Socials</button>
-          <button class="btn-ghost" id="new-quote-btn">New Line ↻</button>
         </div>
 
-        <!-- Quick Modular Status Cards (Kazya-inspired) -->
+        <!-- Quick Modular Status Cards -->
         <div class="quick-modules">
           <div class="module-tile" data-jump="games">
             <span class="mod-index">MOD // 01</span>
@@ -193,31 +223,33 @@
           </div>
           <div class="module-tile" data-jump="socials">
             <span class="mod-index">MOD // 03</span>
-            <strong>Social Handles</strong>
-            <span>Discord • Snapchat • Instagram</span>
+            <strong>Direct Discord &amp; Socials</strong>
+            <span>Discord Profile Link • Snap • Insta</span>
           </div>
+        </div>
+
+        <div class="swipe-cue" id="swipe-next-cue">
+          <span>Swipe down or scroll for next page</span>
+          <span class="bounce-arrow">↓</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 02: GAMES SHOWCASE -->
+    <!-- SECTION 02: GAMES SHOWCASE (VALORANT & MINECRAFT ONLY) -->
     <section id="section-games" class="view-section">
       <div class="panel-header">
         <span class="eyebrow">02 / GAME VAULT &amp; ANIMATED CURSORS</span>
         <h2 id="game-title">What Games Do I Play</h2>
-        <p id="game-subtitle">Select any game below or from the sidebar to equip its animated cursor and inspect my in-game ID.</p>
+        <p id="game-subtitle">Select Valorant or Minecraft to equip its animated cursor and inspect my in-game ID.</p>
       </div>
 
       <!-- Quick Game Switcher Tabs -->
       <div class="game-pills-bar">
         <button class="game-pill active" data-game="valorant">Valorant</button>
         <button class="game-pill" data-game="minecraft">Minecraft</button>
-        <button class="game-pill" data-game="freefire">Free Fire</button>
-        <button class="game-pill" data-game="bgmi">BGMI</button>
-        <button class="game-pill" data-game="roblox">Roblox</button>
       </div>
 
-      <!-- Featured Game Detail Card with Official Logos & Usernames -->
+      <!-- Featured Game Detail Card -->
       <div id="game-detail-card" class="glass-card game-detail-card">
         <div class="game-detail-top">
           <div class="game-identity">
@@ -239,7 +271,7 @@
         </div>
 
         <p id="detail-desc" class="detail-desc">
-          Fast-paced 5v5 tactical shooter. High-mobility duelist plays, clean entry fragging, and crisp Vandal clutches.
+          5v5 tactical character shooter. Dash onto site, hit clean Vandal headshots, and clutch up rounds.
         </p>
 
         <div class="detail-stats">
@@ -297,7 +329,7 @@
       </div>
     </section>
 
-    <!-- SECTION 03: PEAK RANKS -->
+    <!-- SECTION 03: PEAK RANKS (VALORANT & MINECRAFT) -->
     <section id="section-ranks" class="view-section">
       <div class="panel-header">
         <span class="eyebrow">03 / HALL OF FAME</span>
@@ -322,33 +354,6 @@
           </div>
           <div class="rank-value">PvP &amp; Survival Pro</div>
           <p>Diamond sword combos, crystal PvP, and survival builds.</p>
-        </div>
-
-        <div class="glass-card rank-card" data-game="bgmi">
-          <div class="card-top">
-            <h3>BGMI</h3>
-            <span class="rank-chip">PEAK</span>
-          </div>
-          <div class="rank-value">Ace Dominator</div>
-          <p>Close-range sprays, zone rotations, and chicken dinners.</p>
-        </div>
-
-        <div class="glass-card rank-card" data-game="freefire">
-          <div class="card-top">
-            <h3>Free Fire</h3>
-            <span class="rank-chip">PEAK</span>
-          </div>
-          <div class="rank-value">Heroic / Master</div>
-          <p>One-tap Desert Eagle headshots and fast gloo-wall reflexes.</p>
-        </div>
-
-        <div class="glass-card rank-card" data-game="roblox">
-          <div class="card-top">
-            <h3>Roblox</h3>
-            <span class="rank-chip">VETERAN</span>
-          </div>
-          <div class="rank-value">Top Tier Grinder</div>
-          <p>Competitive battlegrounds, obbies, and anime arenas.</p>
         </div>
       </div>
     </section>
@@ -375,23 +380,23 @@
           <p>Customizing domains, building clean dark/light interfaces, and experimenting with web tools.</p>
         </div>
         <div class="glass-card">
-          <h3>🎧 Music &amp; Late-Night Grinds</h3>
-          <p>Alan Walker vibes, electronic beats, and chill sessions while queuing matches.</p>
+          <h3>🎧 OG Gaming Music</h3>
+          <p>Alan Walker, NCS classics, and electronic beats while queuing matches.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 05: SOCIALS -->
+    <!-- SECTION 05: SOCIALS (WITH DIRECT DISCORD PROFILE URL) -->
     <section id="section-socials" class="view-section">
       <div class="panel-header">
         <span class="eyebrow">05 / CONNECT &amp; ADD ME</span>
         <h2>My Socials</h2>
-        <p>Click any social card to copy my exact username to your clipboard.</p>
+        <p>Open my Discord profile directly or click any card to copy my username.</p>
       </div>
 
       <div class="socials-grid">
-        <!-- Discord -->
-        <button class="glass-card social-card discord-card" data-copy="ichigoatwtf" data-platform="Discord">
+        <!-- Direct Discord Profile Link + Copy -->
+        <div class="glass-card social-card discord-card">
           <div class="social-icon-wrap discord-bg">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
               <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
@@ -400,9 +405,16 @@
           <div class="social-meta">
             <span class="social-platform">DISCORD</span>
             <strong class="social-handle">ichigoatwtf</strong>
-            <span class="social-action">Click to copy handle</span>
+            <div class="social-btns-row">
+              <a href="https://discord.com/users/168954153501065217" target="_blank" rel="noopener noreferrer" class="direct-link-pill">
+                Open Profile ↗
+              </a>
+              <button type="button" class="copy-mini-pill" data-copy="ichigoatwtf" data-platform="Discord">
+                Copy ID
+              </button>
+            </div>
           </div>
-        </button>
+        </div>
 
         <!-- Snapchat -->
         <button class="glass-card social-card snap-card" data-copy="ichigo1.1" data-platform="Snapchat">
@@ -476,6 +488,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

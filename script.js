@@ -4,8 +4,17 @@
 // =========================================================================
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7";
 
-// Alan Walker - Faded Official YouTube Video ID
-const FADED_VIDEO_ID = "60ItHLz5WEA";
+// Goated OG Gaming Era Songs Playlist
+const ogSongs = [
+  { title: "Faded", artist: "Alan Walker", videoId: "60ItHLz5WEA", era: "2015 OG" },
+  { title: "Spectre", artist: "Alan Walker", videoId: "AOeY-nDp7hI", era: "NCS Classic" },
+  { title: "On & On", artist: "Cartoon, Daniel Levi", videoId: "K4DyBUG242c", era: "NCS GOAT" },
+  { title: "Heroes Tonight", artist: "Janji feat. Johnning", videoId: "3nQNiWdeH2Q", era: "Montage Era" },
+  { title: "Invincible", artist: "DEAF KEV", videoId: "J2X5mJ3HDYE", era: "2015 NCS" },
+  { title: "Mortals", artist: "Warriyo feat. Laura Brehm", videoId: "yJg-Y5byMMw", era: "Gaming Anthem" },
+  { title: "Cradles", artist: "Sub Urban", videoId: "KBtk5FUeJbk", era: "2019 Viral" },
+  { title: "My Heart", artist: "Different Heaven & EH!DE", videoId: "jK2aIUmmdP4", era: "OG Outro" }
+];
 
 // Motivational Lines
 const quotes = [
@@ -15,7 +24,7 @@ const quotes = [
   "Whether it's ranked or real life, never surrender a winnable round."
 ];
 
-// Animated Cursors & Crosshairs Library
+// Animated Cursors & Crosshairs Library (Valorant & Minecraft Focus)
 const cursorsLibrary = {
   "mc-sword": {
     label: "Minecraft Diamond Sword",
@@ -73,29 +82,10 @@ const cursorsLibrary = {
       <polygon points="22,3 41,22 22,41 3,22" fill="none" stroke="#38bdf8" stroke-width="2"/>
       <circle cx="22" cy="22" r="3" fill="#ffffff"/>
     </svg>`
-  },
-  "ff-deagle": {
-    label: "Desert Eagle",
-    isCrosshair: false,
-    svg: `<svg viewBox="0 0 64 64" width="44" height="44">
-      <path d="M10 18 L52 18 L55 24 L50 28 L26 28 L22 46 L12 46 L16 28 L10 26 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
-      <rect x="14" y="20" width="36" height="4" fill="#f8fafc"/>
-      <rect x="14" y="30" width="8" height="14" rx="2" fill="#1e293b"/>
-      <circle cx="56" cy="21" r="3" fill="#38bdf8"/>
-    </svg>`
-  },
-  "bgmi-pan": {
-    label: "Golden Pan",
-    isCrosshair: false,
-    svg: `<svg viewBox="0 0 64 64" width="42" height="42">
-      <circle cx="24" cy="24" r="16" fill="#facc15" stroke="#713f12" stroke-width="2.5"/>
-      <circle cx="24" cy="24" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
-      <rect x="35" y="33" width="22" height="6" rx="3" transform="rotate(42 35 33)" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
-    </svg>`
   }
 };
 
-// Game Profiles
+// Game Profiles (Valorant & Minecraft Only)
 const gamesData = {
   valorant: {
     name: "Valorant",
@@ -123,55 +113,45 @@ const gamesData = {
       <rect x="10" y="10" width="4" height="5" fill="#14532d"/>
       <rect x="8" y="13" width="8" height="3" fill="#14532d"/>
     </svg>`
-  },
-  freefire: {
-    name: "Free Fire",
-    ign: "Ichigo (FF)",
-    cursorKey: "ff-deagle",
-    style: "Rusher / One-Tap Specialist",
-    loadout: "Desert Eagle + MP40",
-    desc: "Fast Clash Squad rounds, drag headshots with the Desert Eagle, and quick gloo-wall defenses.",
-    logoSvg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#f97316">
-      <path d="M13.5 2c.3 2.8-1.2 4.7-2.8 6.4C9.2 10 8 11.7 8 14a4 4 0 0 0 8 0c0-1.5-.8-2.8-1.8-3.8.2 1.4-.5 2.4-1.5 2.8.4-1.8-.3-3.6-1.5-5 .8-.2 1.8-.9 2.3-2.5z"/>
-    </svg>`
-  },
-  bgmi: {
-    name: "BGMI",
-    ign: "Ichigo (BGMI)",
-    cursorKey: "bgmi-pan",
-    style: "Assaulter & IGL",
-    loadout: "M416 + AKM + Golden Pan",
-    desc: "Hot-drops, close-range sprays, and winning final circles with the squad.",
-    logoSvg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#eab308">
-      <path d="M4 5h16v3h-2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8H4V5zm4 3v8h8V8H8z"/>
-    </svg>`
-  },
-  roblox: {
-    name: "Roblox",
-    ign: "Ichigo (RBX)",
-    cursorKey: "spin-reticle",
-    style: "Battlegrounds & Obbies",
-    loadout: "Custom Avatar + Cyber Reticle",
-    desc: "Testing new Roblox experiences, anime battlegrounds, and competitive obby runs.",
-    logoSvg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-      <path d="M5.5 2.5L21.5 6.8L17.2 22.8L1.2 18.5L5.5 2.5ZM10.4 10.1L9.6 13.2L12.7 14L13.5 10.9L10.4 10.1Z"/>
-    </svg>`
   }
 };
 
 // =========================================================================
-// 2. BACKGROUND MUSIC: "FADED" BY ALAN WALKER (PLAY / PAUSE / MUTE)
+// 2. VISITOR LOCAL TIME + GLOBAL UTC CLOCK
+// =========================================================================
+function updateClocks() {
+  const now = new Date();
+  const localStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const utcHH = String(now.getUTCHours()).padStart(2, "0");
+  const utcMM = String(now.getUTCMinutes()).padStart(2, "0");
+  document.getElementById("local-clock").textContent = localStr;
+  document.getElementById("utc-clock").textContent = `UTC ${utcHH}:${utcMM}`;
+}
+setInterval(updateClocks, 1000);
+updateClocks();
+
+try {
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "LOCAL";
+  document.getElementById("tz-footer").textContent = `ZONE // ${userTz.toUpperCase()}`;
+} catch (e) {
+  document.getElementById("tz-footer").textContent = "ZONE // LOCAL + UTC";
+}
+
+// =========================================================================
+// 3. OG SONGS JUKEBOX & YOUTUBE SEARCH PLAYER
 // =========================================================================
 let ytPlayer = null;
 let isMusicPlaying = false;
 let isMusicMuted = false;
+let activeVideoId = ogSongs[0].videoId;
 
 const musicPlayBtn = document.getElementById("music-play-btn");
 const musicMuteBtn = document.getElementById("music-mute-btn");
 const heroMusicBtn = document.getElementById("hero-music-btn");
 const eqBars = document.getElementById("eq-bars");
+const currentTrackTitle = document.getElementById("current-track-title");
+const currentTrackArtist = document.getElementById("current-track-artist");
 
-// Load YouTube IFrame API
 const ytScript = document.createElement("script");
 ytScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(ytScript);
@@ -180,12 +160,12 @@ window.onYouTubeIframeAPIReady = function () {
   ytPlayer = new YT.Player("yt-music-host", {
     height: "1",
     width: "1",
-    videoId: FADED_VIDEO_ID,
+    videoId: activeVideoId,
     playerVars: {
       autoplay: 0,
       controls: 0,
       loop: 1,
-      playlist: FADED_VIDEO_ID
+      playlist: activeVideoId
     },
     events: {
       onStateChange: (event) => {
@@ -202,8 +182,20 @@ window.onYouTubeIframeAPIReady = function () {
 function setMusicUI(playing) {
   isMusicPlaying = playing;
   musicPlayBtn.textContent = playing ? "⏸" : "▶";
-  heroMusicBtn.textContent = playing ? "⏸ Pause Faded" : "🎵 Play Faded";
+  heroMusicBtn.textContent = playing ? `⏸ Pause ${currentTrackTitle.textContent}` : `🎵 Play ${currentTrackTitle.textContent}`;
   eqBars.classList.toggle("paused", !playing);
+}
+
+function playOgSong(song) {
+  activeVideoId = song.videoId;
+  currentTrackTitle.textContent = song.title;
+  currentTrackArtist.textContent = song.artist;
+  renderOgPlaylist();
+
+  if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+    ytPlayer.setVolume(45);
+    ytPlayer.loadVideoById({ videoId: song.videoId });
+  }
 }
 
 function toggleMusicPlay() {
@@ -233,8 +225,174 @@ musicPlayBtn.addEventListener("click", toggleMusicPlay);
 heroMusicBtn.addEventListener("click", toggleMusicPlay);
 musicMuteBtn.addEventListener("click", toggleMusicMute);
 
+// Jukebox Modal & Song Search
+const musicModalOverlay = document.getElementById("music-modal-overlay");
+const ogPlaylistEl = document.getElementById("og-playlist");
+const songSearchForm = document.getElementById("song-search-form");
+const songSearchInput = document.getElementById("song-search-input");
+const songSearchStatus = document.getElementById("song-search-status");
+
+function renderOgPlaylist() {
+  ogPlaylistEl.innerHTML = ogSongs.map((song) => `
+    <button type="button" class="og-track-item ${song.videoId === activeVideoId ? "playing" : ""}" data-vid="${song.videoId}">
+      <div class="og-track-meta">
+        <strong>${song.title}</strong>
+        <span>${song.artist}</span>
+      </div>
+      <span class="og-badge">${song.videoId === activeVideoId ? "ACTIVE" : song.era}</span>
+    </button>
+  `).join("");
+
+  ogPlaylistEl.querySelectorAll(".og-track-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = ogSongs.find((s) => s.videoId === btn.dataset.vid);
+      if (found) playOgSong(found);
+    });
+  });
+}
+renderOgPlaylist();
+
+document.getElementById("open-music-modal-btn").addEventListener("click", () => {
+  musicModalOverlay.classList.add("open");
+});
+document.getElementById("hero-jukebox-btn").addEventListener("click", () => {
+  musicModalOverlay.classList.add("open");
+});
+document.getElementById("close-music-modal").addEventListener("click", () => {
+  musicModalOverlay.classList.remove("open");
+});
+musicModalOverlay.addEventListener("click", (e) => {
+  if (e.target === musicModalOverlay) musicModalOverlay.classList.remove("open");
+});
+
+songSearchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const query = songSearchInput.value.trim();
+  if (!query) return;
+
+  // Check if query matches one of the OG tracks first
+  const localMatch = ogSongs.find(
+    (s) => s.title.toLowerCase().includes(query.toLowerCase()) || s.artist.toLowerCase().includes(query.toLowerCase())
+  );
+  if (localMatch) {
+    playOgSong(localMatch);
+    songSearchStatus.textContent = `Playing OG track: ${localMatch.title} — ${localMatch.artist}`;
+    return;
+  }
+
+  // Otherwise play top YouTube search result directly inside the player
+  if (ytPlayer && typeof ytPlayer.loadPlaylist === "function") {
+    activeVideoId = "custom-search";
+    currentTrackTitle.textContent = query;
+    currentTrackArtist.textContent = "Custom Search";
+    renderOgPlaylist();
+    ytPlayer.setVolume(45);
+    ytPlayer.loadPlaylist({ listType: "search", list: query });
+    songSearchStatus.textContent = `Searching & playing "${query}"...`;
+  }
+});
+
 // =========================================================================
-// 3. UI CONTROLS, THEME TOGGLE & NAVIGATION
+// 4. SWIPE DOWN / WHEEL / KEYBOARD PAGE NAVIGATION
+// =========================================================================
+const sectionOrder = ["home", "games", "ranks", "hobbies", "socials", "contact"];
+let currentSectionIndex = 0;
+let lastPageSwitchTime = 0;
+
+const viewSections = document.querySelectorAll(".view-section");
+const navItems = document.querySelectorAll(".nav-item[data-section]");
+const pageDots = document.querySelectorAll(".dot-btn[data-section]");
+
+function showSection(sectionId) {
+  const newIndex = sectionOrder.indexOf(sectionId);
+  if (newIndex === -1) return;
+
+  const goingBackward = newIndex < currentSectionIndex;
+  currentSectionIndex = newIndex;
+
+  viewSections.forEach((sec) => {
+    sec.classList.remove("active", "slide-prev");
+  });
+
+  const target = document.getElementById(`section-${sectionId}`);
+  if (target) {
+    if (goingBackward) target.classList.add("slide-prev");
+    target.classList.add("active");
+  }
+
+  navItems.forEach((item) => {
+    item.classList.toggle("active", item.dataset.section === sectionId);
+  });
+
+  pageDots.forEach((dot) => {
+    dot.classList.toggle("active", dot.dataset.section === sectionId);
+  });
+}
+
+function goNextSection() {
+  const now = Date.now();
+  if (now - lastPageSwitchTime < 550) return;
+  lastPageSwitchTime = now;
+  const nextIdx = (currentSectionIndex + 1) % sectionOrder.length;
+  showSection(sectionOrder[nextIdx]);
+}
+
+function goPrevSection() {
+  const now = Date.now();
+  if (now - lastPageSwitchTime < 550) return;
+  lastPageSwitchTime = now;
+  const prevIdx = (currentSectionIndex - 1 + sectionOrder.length) % sectionOrder.length;
+  showSection(sectionOrder[prevIdx]);
+}
+
+// Mouse Wheel / Trackpad Scroll Support
+window.addEventListener("wheel", (e) => {
+  if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
+  if (Math.abs(e.deltaY) < 35) return;
+  if (e.deltaY > 0) {
+    goNextSection();
+  } else {
+    goPrevSection();
+  }
+}, { passive: true });
+
+// Touch Swipe Support (Swipe Down or Swipe Up moves through pages)
+let touchStartY = 0;
+window.addEventListener("touchstart", (e) => {
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+window.addEventListener("touchend", (e) => {
+  if (musicModalOverlay.classList.contains("open") || sidebar.classList.contains("open")) return;
+  const touchEndY = e.changedTouches[0].screenY;
+  const diffY = touchStartY - touchEndY;
+  if (Math.abs(diffY) < 55) return;
+  // Both downward gesture and upward scroll-down gesture advance smoothly
+  if (diffY > 0) {
+    goNextSection();
+  } else {
+    goNextSection();
+  }
+}, { passive: true });
+
+// Keyboard ArrowDown / ArrowUp Support
+window.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key === "ArrowDown" || e.key === "PageDown") {
+    goNextSection();
+  } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+    goPrevSection();
+  }
+});
+
+pageDots.forEach((dot) => {
+  dot.addEventListener("click", () => showSection(dot.dataset.section));
+});
+
+document.getElementById("swipe-next-cue").addEventListener("click", goNextSection);
+
+// =========================================================================
+// 5. SIDEBAR, THEME TOGGLE, CURSORS & SOCIALS
 // =========================================================================
 const menuToggle = document.getElementById("menu-toggle");
 const closeMenu = document.getElementById("close-menu");
@@ -242,10 +400,8 @@ const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 const gamesToggle = document.getElementById("games-toggle");
 const gamesSubmenu = document.getElementById("games-submenu");
-const navItems = document.querySelectorAll(".nav-item[data-section]");
 const subItems = document.querySelectorAll(".sub-item[data-game]");
 const gamePills = document.querySelectorAll(".game-pill[data-game]");
-const viewSections = document.querySelectorAll(".view-section");
 
 const customCursor = document.getElementById("custom-cursor");
 const cursorGraphic = document.getElementById("cursor-graphic");
@@ -254,18 +410,6 @@ const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 const themeLabel = document.getElementById("theme-label");
 
-// Live Clock in Top HUD
-function updateClock() {
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  const ss = String(now.getSeconds()).padStart(2, "0");
-  document.getElementById("live-clock").textContent = `${hh}:${mm}:${ss}`;
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-// White / Black Theme Toggle
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("ichigo-theme", theme);
@@ -278,15 +422,13 @@ function setTheme(theme) {
   }
 }
 
-const savedTheme = localStorage.getItem("ichigo-theme") || "dark";
-setTheme(savedTheme);
+setTheme(localStorage.getItem("ichigo-theme") || "dark");
 
 themeToggle.addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
   setTheme(current === "dark" ? "light" : "dark");
 });
 
-// Sidebar Navigation
 function openSidebar() {
   sidebar.classList.add("open");
   sidebarOverlay.classList.add("open");
@@ -308,16 +450,6 @@ gamesToggle.addEventListener("click", () => {
   gamesToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
-function showSection(sectionId) {
-  viewSections.forEach((sec) => sec.classList.remove("active"));
-  const target = document.getElementById(`section-${sectionId}`);
-  if (target) target.classList.add("active");
-
-  navItems.forEach((item) => {
-    item.classList.toggle("active", item.dataset.section === sectionId);
-  });
-}
-
 navItems.forEach((item) => {
   item.addEventListener("click", () => {
     const section = item.dataset.section;
@@ -326,7 +458,6 @@ navItems.forEach((item) => {
   });
 });
 
-// Apply Any Crosshair or Weapon Cursor
 function applyCursor(cursorKey) {
   if (cursorKey === "default" || !cursorsLibrary[cursorKey]) {
     document.body.classList.remove("custom-cursor-active");
@@ -343,11 +474,8 @@ function applyCursor(cursorKey) {
   crosshairSelect.value = cursorKey;
 }
 
-crosshairSelect.addEventListener("change", (e) => {
-  applyCursor(e.target.value);
-});
+crosshairSelect.addEventListener("change", (e) => applyCursor(e.target.value));
 
-// Select Game & Equip Its Default Weapon / Crosshair
 function selectGame(gameKey) {
   const data = gamesData[gameKey];
   if (!data) return;
@@ -384,7 +512,6 @@ document.querySelectorAll(".duo-card[data-game], .rank-card[data-game]").forEach
   card.addEventListener("click", () => selectGame(card.dataset.game));
 });
 
-// Copy In-Game Username Button
 document.getElementById("copy-ign-btn").addEventListener("click", () => {
   const ign = document.getElementById("detail-ign").textContent;
   navigator.clipboard.writeText(ign);
@@ -394,7 +521,6 @@ document.getElementById("copy-ign-btn").addEventListener("click", () => {
   setTimeout(() => { badge.innerHTML = original; }, 1600);
 });
 
-// Mouse Tracking & Click Slash Animation
 document.addEventListener("mousemove", (e) => {
   customCursor.style.left = `${e.clientX}px`;
   customCursor.style.top = `${e.clientY}px`;
@@ -407,21 +533,13 @@ document.addEventListener("mousedown", () => {
   customCursor.classList.add("clicking");
 });
 
-// Hero Buttons & Quick Modules
 document.getElementById("explore-games-btn").addEventListener("click", () => selectGame("valorant"));
 document.getElementById("open-socials-btn").addEventListener("click", () => showSection("socials"));
-
-let quoteIndex = 0;
-document.getElementById("new-quote-btn").addEventListener("click", () => {
-  quoteIndex = (quoteIndex + 1) % quotes.length;
-  document.getElementById("motivational-quote").textContent = `"${quotes[quoteIndex]}"`;
-});
 
 document.querySelectorAll(".module-tile[data-jump]").forEach((tile) => {
   tile.addEventListener("click", () => showSection(tile.dataset.jump));
 });
 
-// Random Crosshair Cycler Tile
 const cursorKeys = Object.keys(cursorsLibrary);
 let cursorCycleIdx = 0;
 document.getElementById("quick-crosshair-tile").addEventListener("click", () => {
@@ -432,10 +550,11 @@ document.getElementById("quick-crosshair-tile").addEventListener("click", () => 
 
 // Socials Click-to-Copy
 const copyToast = document.getElementById("copy-toast");
-document.querySelectorAll(".social-card[data-copy]").forEach((card) => {
-  card.addEventListener("click", () => {
-    const handle = card.dataset.copy;
-    const platform = card.dataset.platform;
+document.querySelectorAll("[data-copy]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const handle = el.dataset.copy;
+    const platform = el.dataset.platform;
     navigator.clipboard.writeText(handle);
     copyToast.textContent = `Copied ${platform} handle: ${handle} ✓`;
     setTimeout(() => { copyToast.textContent = ""; }, 2600);
@@ -530,7 +649,7 @@ for (let i = 0; i < 46; i++) {
 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const color = getComputedStyle(document.documentElement).getPropertyValue("--particle-color").trim() || "rgba(56, 189, 248, 0.42)";
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--particle-color").trim() || "rgba(56, 189, 248, 0.45)";
   particles.forEach((p) => {
     p.x += p.dx;
     p.y += p.dy;

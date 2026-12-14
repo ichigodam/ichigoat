@@ -1,3 +1,3 @@
-# Ichigo's World (`ichigoat.xyz`)
+# Ichigo's World (`ichigoat.xyz`) — v4
 
-Clean black & electric blue cyber-workspace personal site with built-in background music (*Faded* by Alan Walker), Black/White theme toggle, animated game crosshairs & weapons, gaming IDs, socials, and a Discord webhook contact form.
+Black & electric blue personal gaming site with swipe/scroll page transitions, visitor local time + global UTC clock, OG era jukebox with search, Valorant (`HisJett#goats`) & Minecraft (`Alern`) profiles, and direct Discord link.
