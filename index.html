@@ -7,12 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <!-- Layered Cyber Grid + Ambient Aura + Interactive Canvas -->
+  <!-- Layered Black & Electric Blue Cyber Workspace Background -->
   <div class="bg-layer">
     <div class="bg-radial"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
     <div class="bg-grid"></div>
     <canvas id="particle-canvas"></canvas>
   </div>
@@ -22,6 +24,9 @@
     <div id="cursor-graphic" class="cursor-graphic"></div>
     <div id="cursor-ring" class="cursor-ring"></div>
   </div>
+
+  <!-- Hidden YouTube Player for "Faded" by Alan Walker (Official Audio/Video) -->
+  <div id="yt-music-host" class="sr-only" aria-hidden="true"></div>
 
   <!-- Top Navigation Bar (Kazya-inspired modular workspace HUD) -->
   <header class="top-hud">
@@ -38,20 +43,33 @@
       <div class="live-pill">
         <span class="pulse-dot"></span>
         <span>ichigoat.xyz</span>
-        <span class="mono-dim" id="live-clock">00:00</span>
+        <span class="mono-dim" id="live-clock">00:00:00</span>
       </div>
     </div>
 
     <div class="hud-right">
+      <!-- Music Pill: Alan Walker - Faded -->
+      <div class="music-pill" title="Background Track: Alan Walker - Faded">
+        <div class="eq-bars paused" id="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="track-info">
+          <span class="track-title">Faded</span>
+          <span class="track-artist">Alan Walker</span>
+        </div>
+        <button id="music-play-btn" class="mini-hud-btn" aria-label="Play or Pause Faded" title="Play / Pause">▶</button>
+        <button id="music-mute-btn" class="mini-hud-btn" aria-label="Mute or Unmute Faded" title="Mute / Unmute">🔊</button>
+      </div>
+
       <!-- Crosshair / Weapon Selector Dropdown -->
       <div class="hud-control">
         <label for="crosshair-select" class="sr-only">Cursor Style</label>
         <select id="crosshair-select" class="hud-select" title="Choose Animated Crosshair or Weapon">
-          <option value="default">Cursor: System Default</option>
+          <option value="default">Cursor: Default</option>
           <option value="mc-sword">MC: Diamond Sword ⚔️</option>
           <option value="val-kunai">VAL: Jett's Kunai 🗡️</option>
-          <option value="val-crosshair">Crosshair: Cyan Pro (+)</option>
-          <option value="dot-crosshair">Crosshair: Emerald Dot (•)</option>
+          <option value="val-crosshair">Crosshair: Ice Blue (+)</option>
+          <option value="dot-crosshair">Crosshair: Azure Dot (•)</option>
           <option value="spin-reticle">Crosshair: Cyber Reticle ⌖</option>
           <option value="ff-deagle">FF: Desert Eagle 🔫</option>
           <option value="bgmi-pan">BGMI: Golden Pan 🍳</option>
@@ -61,7 +79,7 @@
       <!-- White / Black Theme Toggle -->
       <button id="theme-toggle" class="hud-btn theme-btn" aria-label="Switch Black or White Theme" title="Toggle Black / White Theme">
         <span id="theme-icon">☀️</span>
-        <span id="theme-label">Light</span>
+        <span id="theme-label">White</span>
       </button>
     </div>
   </header>
@@ -133,8 +151,8 @@
     </nav>
 
     <div class="sidebar-footer">
-      <div class="mono-footer">STATUS: ONLINE // INDIA</div>
-      <p>Switch themes or equip animated crosshairs anytime from the top bar.</p>
+      <div class="mono-footer">NOW PLAYING // FADED</div>
+      <p>Use the top bar to play/mute Alan Walker, switch themes, or equip crosshairs.</p>
     </div>
   </aside>
 
@@ -143,7 +161,7 @@
     <!-- SECTION 01: HERO & INTRO -->
     <section id="section-home" class="view-section active">
       <div class="hero-card">
-        <div class="workspace-tag">01 / WORKSPACE • CUSTOM DOMAIN LIVE</div>
+        <div class="workspace-tag">01 / WORKSPACE • BLACK &amp; BLUE EDITION</div>
         <h1 class="glow-title">Ichigo's world</h1>
 
         <p class="intro-bio">
@@ -156,6 +174,7 @@
 
         <div class="hero-actions">
           <button class="btn-primary" id="explore-games-btn">02 / My Games &amp; IDs</button>
+          <button class="btn-ghost" id="hero-music-btn">🎵 Play Faded</button>
           <button class="btn-ghost" id="open-socials-btn">05 / Socials</button>
           <button class="btn-ghost" id="new-quote-btn">New Line ↻</button>
         </div>
@@ -165,7 +184,7 @@
           <div class="module-tile" data-jump="games">
             <span class="mod-index">MOD // 01</span>
             <strong>Gaming IDs</strong>
-            <span>Valorant • Minecraft • More</span>
+            <span>Valorant (HisJett#goats) • MC (Alern)</span>
           </div>
           <div class="module-tile" id="quick-crosshair-tile">
             <span class="mod-index">MOD // 02</span>
@@ -357,7 +376,7 @@
         </div>
         <div class="glass-card">
           <h3>🎧 Music &amp; Late-Night Grinds</h3>
-          <p>Phonk and chill beats while queuing matches or tinkering with projects.</p>
+          <p>Alan Walker vibes, electronic beats, and chill sessions while queuing matches.</p>
         </div>
       </div>
     </section>
@@ -457,6 +476,6 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

@@ -4,6 +4,9 @@
 // =========================================================================
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7";
 
+// Alan Walker - Faded Official YouTube Video ID
+const FADED_VIDEO_ID = "60ItHLz5WEA";
+
 // Motivational Lines
 const quotes = [
   "Every legend starts at level one—stay curious, keep grinding, and turn every setback into your next comeback.",
@@ -41,33 +44,33 @@ const cursorsLibrary = {
       <polygon points="8,8 28,25 22,34" fill="#7dd3fc"/>
       <rect x="27" y="29" width="14" height="5" rx="2" transform="rotate(45 27 29)" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
       <circle cx="46" cy="46" r="7" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
-      <circle cx="46" cy="46" r="3" fill="#00ff88"/>
+      <circle cx="46" cy="46" r="3" fill="#38bdf8"/>
     </svg>`
   },
   "val-crosshair": {
-    label: "Cyan Pro Crosshair (+)",
+    label: "Ice Blue Pro Crosshair (+)",
     isCrosshair: true,
     svg: `<svg viewBox="0 0 40 40" width="36" height="36">
-      <rect x="18.5" y="4" width="3" height="10" rx="1" fill="#00ffff" stroke="#000" stroke-width="1"/>
-      <rect x="18.5" y="26" width="3" height="10" rx="1" fill="#00ffff" stroke="#000" stroke-width="1"/>
-      <rect x="4" y="18.5" width="10" height="3" rx="1" fill="#00ffff" stroke="#000" stroke-width="1"/>
-      <rect x="26" y="18.5" width="10" height="3" rx="1" fill="#00ffff" stroke="#000" stroke-width="1"/>
-      <circle cx="20" cy="20" r="1.8" fill="#00ff88"/>
+      <rect x="18.5" y="4" width="3" height="10" rx="1" fill="#38bdf8" stroke="#000" stroke-width="1"/>
+      <rect x="18.5" y="26" width="3" height="10" rx="1" fill="#38bdf8" stroke="#000" stroke-width="1"/>
+      <rect x="4" y="18.5" width="10" height="3" rx="1" fill="#38bdf8" stroke="#000" stroke-width="1"/>
+      <rect x="26" y="18.5" width="10" height="3" rx="1" fill="#38bdf8" stroke="#000" stroke-width="1"/>
+      <circle cx="20" cy="20" r="1.8" fill="#ffffff"/>
     </svg>`
   },
   "dot-crosshair": {
-    label: "Emerald Dot Crosshair",
+    label: "Azure Dot Crosshair",
     isCrosshair: true,
     svg: `<svg viewBox="0 0 40 40" width="34" height="34">
-      <circle cx="20" cy="20" r="11" fill="none" stroke="#00ff88" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <circle cx="20" cy="20" r="3.2" fill="#00ff88" stroke="#022c22" stroke-width="1"/>
+      <circle cx="20" cy="20" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="20" cy="20" r="3.2" fill="#38bdf8" stroke="#081c36" stroke-width="1"/>
     </svg>`
   },
   "spin-reticle": {
     label: "Cyber Reticle",
     isCrosshair: true,
     svg: `<svg viewBox="0 0 44 44" width="38" height="38">
-      <polygon points="22,3 41,22 22,41 3,22" fill="none" stroke="#00ff88" stroke-width="2"/>
+      <polygon points="22,3 41,22 22,41 3,22" fill="none" stroke="#38bdf8" stroke-width="2"/>
       <circle cx="22" cy="22" r="3" fill="#ffffff"/>
     </svg>`
   },
@@ -78,7 +81,7 @@ const cursorsLibrary = {
       <path d="M10 18 L52 18 L55 24 L50 28 L26 28 L22 46 L12 46 L16 28 L10 26 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
       <rect x="14" y="20" width="36" height="4" fill="#f8fafc"/>
       <rect x="14" y="30" width="8" height="14" rx="2" fill="#1e293b"/>
-      <circle cx="56" cy="21" r="3" fill="#00ff88"/>
+      <circle cx="56" cy="21" r="3" fill="#38bdf8"/>
     </svg>`
   },
   "bgmi-pan": {
@@ -92,7 +95,7 @@ const cursorsLibrary = {
   }
 };
 
-// Game Profiles (with official-style SVG emblems & requested usernames)
+// Game Profiles
 const gamesData = {
   valorant: {
     name: "Valorant",
@@ -156,7 +159,83 @@ const gamesData = {
   }
 };
 
-// DOM References
+// =========================================================================
+// 2. BACKGROUND MUSIC: "FADED" BY ALAN WALKER (PLAY / PAUSE / MUTE)
+// =========================================================================
+let ytPlayer = null;
+let isMusicPlaying = false;
+let isMusicMuted = false;
+
+const musicPlayBtn = document.getElementById("music-play-btn");
+const musicMuteBtn = document.getElementById("music-mute-btn");
+const heroMusicBtn = document.getElementById("hero-music-btn");
+const eqBars = document.getElementById("eq-bars");
+
+// Load YouTube IFrame API
+const ytScript = document.createElement("script");
+ytScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(ytScript);
+
+window.onYouTubeIframeAPIReady = function () {
+  ytPlayer = new YT.Player("yt-music-host", {
+    height: "1",
+    width: "1",
+    videoId: FADED_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: FADED_VIDEO_ID
+    },
+    events: {
+      onStateChange: (event) => {
+        if (event.data === YT.PlayerState.PLAYING) {
+          setMusicUI(true);
+        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+          setMusicUI(false);
+        }
+      }
+    }
+  });
+};
+
+function setMusicUI(playing) {
+  isMusicPlaying = playing;
+  musicPlayBtn.textContent = playing ? "⏸" : "▶";
+  heroMusicBtn.textContent = playing ? "⏸ Pause Faded" : "🎵 Play Faded";
+  eqBars.classList.toggle("paused", !playing);
+}
+
+function toggleMusicPlay() {
+  if (!ytPlayer || typeof ytPlayer.playVideo !== "function") return;
+  if (isMusicPlaying) {
+    ytPlayer.pauseVideo();
+  } else {
+    ytPlayer.setVolume(45);
+    ytPlayer.playVideo();
+  }
+}
+
+function toggleMusicMute() {
+  if (!ytPlayer || typeof ytPlayer.mute !== "function") return;
+  if (isMusicMuted) {
+    ytPlayer.unMute();
+    isMusicMuted = false;
+    musicMuteBtn.textContent = "🔊";
+  } else {
+    ytPlayer.mute();
+    isMusicMuted = true;
+    musicMuteBtn.textContent = "🔇";
+  }
+}
+
+musicPlayBtn.addEventListener("click", toggleMusicPlay);
+heroMusicBtn.addEventListener("click", toggleMusicPlay);
+musicMuteBtn.addEventListener("click", toggleMusicMute);
+
+// =========================================================================
+// 3. UI CONTROLS, THEME TOGGLE & NAVIGATION
+// =========================================================================
 const menuToggle = document.getElementById("menu-toggle");
 const closeMenu = document.getElementById("close-menu");
 const sidebar = document.getElementById("sidebar");
@@ -175,7 +254,7 @@ const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 const themeLabel = document.getElementById("theme-label");
 
-// Live IST Clock in Top HUD
+// Live Clock in Top HUD
 function updateClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
@@ -292,7 +371,6 @@ function selectGame(gameKey) {
   closeSidebar();
 }
 
-// Initialize Valorant details on load (without locking cursor until user clicks)
 (function initDefaultGamePreview() {
   const data = gamesData.valorant;
   document.getElementById("detail-logo").innerHTML = data.logoSvg;
@@ -402,7 +480,7 @@ discordForm.addEventListener("submit", async (e) => {
         username: "Ichigo's World Bot",
         embeds: [{
           title: "📩 New Message from ichigoat.xyz",
-          color: 65416,
+          color: 3718648,
           fields: [
             { name: "From Email", value: email, inline: false },
             { name: "Message", value: message, inline: false }
@@ -428,7 +506,7 @@ discordForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Ambient Particle Canvas
+// Ambient Black & Electric Blue Particle Canvas
 const canvas = document.getElementById("particle-canvas");
 const ctx = canvas.getContext("2d");
 let particles = [];
@@ -440,7 +518,7 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-for (let i = 0; i < 42; i++) {
+for (let i = 0; i < 46; i++) {
   particles.push({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -452,7 +530,7 @@ for (let i = 0; i < 42; i++) {
 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const color = getComputedStyle(document.documentElement).getPropertyValue("--particle-color").trim() || "rgba(0, 255, 136, 0.35)";
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--particle-color").trim() || "rgba(56, 189, 248, 0.42)";
   particles.forEach((p) => {
     p.x += p.dx;
     p.y += p.dy;
