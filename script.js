@@ -32,17 +32,77 @@ $$('#tabs button').forEach(b=>b.onclick=()=>showGame(b.dataset.g));showGame('val
 // toast
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 
-// chat: sends to /api/send (Discord + inbox), polls /api/poll for your replies
-let cid='',cu='';try{cid=localStorage.getItem('cid')||'';cu=localStorage.getItem('cu')||''}catch(e){}
-const log=$('#log'),form=$('#form');if(cu)form.user.value=cu;
-function render(ms){log.replaceChildren(...ms.map(m=>{const d=document.createElement('div');d.className='b '+m.f;const s=document.createElement('small');s.textContent=m.f=='v'?'You':'Ichigo';d.append(s,m.t);return d}));log.scrollTop=log.scrollHeight}
-async function poll(){if(!cid)return;try{const r=await fetch('/api/poll?id='+cid);if(r.ok)render((await r.json()).msgs)}catch(e){}}
-poll();setInterval(poll,8000);
-form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;
- try{const r=await fetch('/api/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:cid,user:form.user.value,msg:form.msg.value})});
-  if(!r.ok)throw 0;cid=(await r.json()).id;try{localStorage.setItem('cid',cid);localStorage.setItem('cu',form.user.value)}catch(e){}
-  form.msg.value='';await poll();toast('Sent! I will reply here.')}
- catch(e){toast("Couldn't send. Try again in a bit.")}btn.disabled=false};
+// chat: sends the message directly to Discord via webhook
+const HOOK='https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7';
+const log=$('#log'),form=$('#form');let cu='',last=0;
+try{cu=localStorage.getItem('cu')||''}catch(e){}
+if(cu)form.user.value=cu;
+
+function bubble(t,sender='You'){
+ const d=document.createElement('div');
+ d.className='b '+(sender==='You'?'v':'i');
+ const s=document.createElement('small');
+ s.textContent=sender;
+ d.append(s,t);
+ $('.empty',log)?.remove();
+ log.append(d);
+ log.scrollTop=log.scrollHeight;
+}
+
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(Date.now()-last<5000)return toast('Slow down a little!');
+ const btn=form.querySelector('button'),msg=form.msg.value.trim(),user=form.user.value.trim();
+ if(!user||!msg)return toast('Enter both a username and message.');
+ btn.disabled=true;btn.textContent='Sending...';
+ const payload={
+  username:'ichigoat.xyz',
+  allowed_mentions:{parse:[]},
+  embeds:[{
+   title:'New message from ichigoat.xyz',
+   color:0x3b82f6,
+   fields:[
+    {name:'Username / IGN',value:user.slice(0,256),inline:true},
+    {name:'Theme',value:root.dataset.theme||'blue',inline:true},
+    {name:'Message',value:msg.slice(0,1024)}
+   ],
+   footer:{text:'ichigoat.xyz contact widget'},
+   timestamp:new Date().toISOString()
+  }]
+ };
+ try{
+  const r=await fetch(HOOK,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(payload)
+  });
+  if(!r.ok){
+   let detail='';
+   try{const errData=await r.json();detail=errData.message?` (${errData.message})`:''}catch(_){}
+   throw new Error(`Discord returned ${r.status}${detail}`);
+  }
+  last=Date.now();
+  try{localStorage.setItem('cu',user)}catch(_){}
+  bubble(msg,'You');
+  form.msg.value='';
+  toast('Sent! Delivered straight to Discord.');
+ }catch(err){
+  console.error('Webhook send failed:',err);
+  const m=err?.message||'';
+  if(m.includes('404')||m.includes('Unknown Webhook')){
+   toast('Webhook not found (404) — check your Discord webhook URL.');
+  }else if(m.includes('429')){
+   toast('Discord rate limit hit — try again in a few seconds.');
+  }else if(m){
+   toast('Failed: '+m);
+  }else{
+   toast('Network/CORS error — check internet or Discord webhook.');
+  }
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Send message';
+ }
+};
 
 // mouse effects: cursor glow, spotlight + tilt cards, magnet buttons
 const glow=$('#glow');
