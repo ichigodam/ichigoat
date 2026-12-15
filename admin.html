@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="violet"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Inbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="admin">
+<h2>Ichigo's inbox</h2>
+<form class="card" id="login" style="max-width:420px;display:grid;gap:.8rem"><input type="password" id="key" placeholder="Admin key" required><button class="btn primary">Unlock</button></form>
+<div class="row" id="app" hidden>
+ <div class="list" id="list"></div>
+ <div class="card chat"><div class="log" id="log"><p class="empty">Pick a chat.</p></div>
+  <form id="rf"><textarea id="rt" rows="3" maxlength="500" placeholder="Reply as Ichigo" required></textarea><button class="btn primary">Send reply</button></form></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);let key=sessionStorage.getItem('k')||'',cur='';
+async function api(b){const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,...b})});if(!r.ok)throw r.status;return r.json()}
+let chats=[];
+function show(){const c=chats.find(x=>x.id==cur);if(!c)return;$('#log').replaceChildren(...c.msgs.map(m=>{const d=document.createElement('div');d.className='b '+(m.f=='v'?'i':'v');const s=document.createElement('small');s.textContent=m.f=='v'?c.user:'You';d.append(s,m.t);return d}))}
+async function load(){try{chats=(await api({action:'list'})).chats}catch(e){sessionStorage.removeItem('k');$('#login').hidden=false;$('#app').hidden=true;alert('Wrong key');return}
+ $('#login').hidden=true;$('#app').hidden=false;
+ $('#list').replaceChildren(...chats.map(c=>{const b=document.createElement('button');b.className='btn';b.textContent=c.user+' ('+c.msgs.length+')';b.onclick=()=>{cur=c.id;show()};return b}));show()}
+$('#login').onsubmit=e=>{e.preventDefault();key=$('#key').value;sessionStorage.setItem('k',key);load()};
+$('#rf').onsubmit=async e=>{e.preventDefault();if(!cur)return;await api({action:'reply',id:cur,text:$('#rt').value});$('#rt').value='';await load()};
+if(key)load();setInterval(()=>key&&load(),15000);
+</script></body></html>
