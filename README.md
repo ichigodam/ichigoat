@@ -1,6 +1,5 @@
-# Ichigo's World (`ichigoat.xyz`) — v8
+# Ichigo's World (`ichigoat.xyz`) — v9 (ReactBits-Inspired Smooth UI)
 
-- **Public Site**: `https://ichigoat.xyz` (visitors only see `+ Open New Ticket` and `🔍 Track / Reply to Ticket`).
-- **Private Admin URL**: `https://ichigoat.xyz/#ichigo-admin` (or `https://ichigoat.xyz/?ichigo=admin`) protected by your Admin Key (`Sandeep123$`).
-- **Anti-Spam Ticket Cooldowns**: 45-second cooldown between opening new tickets and 15-second cooldown between follow-up replies.
-- **Sideways Kinetic Rails**: Displays `ichigoat.xyz` exclusively on both left and right vertical edges.
+- **ReactBits-Inspired Micro-Interactions**: Cursor-tracking Spotlight Cards, Blur-to-Crisp staggered entrance animations, Shiny Text shimmer badges, magnetic buttons, and a smooth Aurora Mesh backdrop.
+- **Clean Layout & Strict Username Separation**: Usernames appear exclusively inside the Games Vault—with a prominent top ID banner displaying **`HisJett#goats`** in the Valorant section and **`Alern`** in the Minecraft section.
+- **Private Admin URL**: `https://ichigoat.xyz/#ichigo-admin` (Admin Key: `Sandeep123$`).

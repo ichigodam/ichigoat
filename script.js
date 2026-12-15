@@ -6,7 +6,7 @@ const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/158199136718016518
 // Private Admin Key required when opening your secret URL (#ichigo-admin or ?ichigo=admin)
 const ICHIGO_ADMIN_KEY = "Sandeep123$";
 
-// Cooldown durations (in seconds) for visitors creating tickets and sending replies
+// Cooldown durations (in seconds)
 const NEW_TICKET_COOLDOWN_SEC = 45;
 const REPLY_COOLDOWN_SEC = 15;
 
@@ -86,27 +86,31 @@ const cursorsLibrary = {
   }
 };
 
-// Game Profiles (Valorant & Minecraft Only)
+// Game Profiles (Strictly Separated: Valorant ID only in Valorant, Minecraft ID only in Minecraft)
 const gamesData = {
   valorant: {
     name: "Valorant",
+    badge: "VALORANT PROFILE",
+    idLabel: "RIOT ID // VALORANT USERNAME",
     ign: "HisJett#goats",
     cursorKey: "val-kunai",
     style: "Aggressive Duelist / Entry",
     loadout: "Vandal + Jett Bladestorm",
     desc: "5v5 tactical character shooter. Dash onto site, hit clean Vandal headshots, and clutch up rounds.",
-    logoSvg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#ff4655">
+    logoSvg: `<svg viewBox="0 0 24 24" width="30" height="30" fill="#ff4655">
       <path d="M2 4l9.5 12.2V20L2 8.2V4zm20 0v4.2L15.6 16h-4.8L22 4z"/>
     </svg>`
   },
   minecraft: {
     name: "Minecraft",
+    badge: "MINECRAFT PROFILE",
+    idLabel: "JAVA & BEDROCK // MINECRAFT USERNAME",
     ign: "Alern",
     cursorKey: "mc-sword",
     style: "PvP & Hardcore Survival",
     loadout: "Sharpness V Diamond Sword",
     desc: "Default Diamond Sword equipped. Crystal/sword PvP combos, survival worlds, and building cool bases.",
-    logoSvg: `<svg viewBox="0 0 24 24" width="28" height="28">
+    logoSvg: `<svg viewBox="0 0 24 24" width="30" height="30">
       <rect x="2" y="2" width="20" height="20" rx="3" fill="#22c55e"/>
       <rect x="2" y="2" width="20" height="7" rx="2" fill="#4ade80"/>
       <rect x="6" y="7" width="4" height="3" fill="#14532d"/>
@@ -118,7 +122,32 @@ const gamesData = {
 };
 
 // =========================================================================
-// 2. VISITOR LOCAL TIME + GLOBAL UTC CLOCK
+// 2. REACTBITS-STYLE SPOTLIGHT & MAGNETIC HOVER MICRO-INTERACTIONS
+// =========================================================================
+document.querySelectorAll(".spotlight-card").forEach((card) => {
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty("--mouse-x", `${x}px`);
+    card.style.setProperty("--mouse-y", `${y}px`);
+  });
+});
+
+document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+  btn.addEventListener("mousemove", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const offsetX = (e.clientX - rect.left - rect.width / 2) * 0.16;
+    const offsetY = (e.clientY - rect.top - rect.height / 2) * 0.22;
+    btn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+  btn.addEventListener("mouseleave", () => {
+    btn.style.transform = "";
+  });
+});
+
+// =========================================================================
+// 3. VISITOR LOCAL TIME + GLOBAL UTC CLOCK
 // =========================================================================
 function updateClocks() {
   const now = new Date();
@@ -139,7 +168,7 @@ try {
 }
 
 // =========================================================================
-// 3. OG SONGS JUKEBOX & YOUTUBE SEARCH PLAYER
+// 4. OG SONGS JUKEBOX & YOUTUBE SEARCH PLAYER
 // =========================================================================
 let ytPlayer = null;
 let isMusicPlaying = false;
@@ -291,7 +320,7 @@ songSearchForm.addEventListener("submit", (e) => {
 });
 
 // =========================================================================
-// 4. 3D WARP SLIDE + SIDEWAYS KINETIC RAILS ("ichigoat.xyz" ONLY) + SECRET ROUTE
+// 5. SMOOTH PAGE TRANSITIONS + SIDEWAYS RAILS ("ichigoat.xyz") + SECRET ROUTE
 // =========================================================================
 const sectionOrder = ["home", "games", "ranks", "hobbies", "contact"];
 let currentSectionIndex = 0;
@@ -366,7 +395,6 @@ function showSection(sectionId) {
   });
 }
 
-// Check if URL is Ichigo's private admin URL (#ichigo-admin or ?ichigo=admin)
 function checkInitialRoute() {
   const hash = window.location.hash.toLowerCase();
   const params = new URLSearchParams(window.location.search);
@@ -453,7 +481,7 @@ pageDots.forEach((dot) => {
 document.getElementById("swipe-next-cue").addEventListener("click", goNextSection);
 
 // =========================================================================
-// 5. MULTI-BACKGROUND THEME SELECTOR, SIDEBAR & CURSORS
+// 6. MULTI-BACKGROUND THEME SELECTOR, SIDEBAR & GAME SELECTION
 // =========================================================================
 const themeSelect = document.getElementById("theme-select");
 const themeValues = ["black-blue", "black-green", "black-purple", "black-crimson", "white"];
@@ -461,11 +489,11 @@ const themeValues = ["black-blue", "black-green", "black-purple", "black-crimson
 function setTheme(theme) {
   const validTheme = themeValues.includes(theme) ? theme : "black-blue";
   document.documentElement.setAttribute("data-theme", validTheme);
-  localStorage.setItem("ichigo-theme-v8", validTheme);
+  localStorage.setItem("ichigo-theme-v9", validTheme);
   themeSelect.value = validTheme;
 }
 
-setTheme(localStorage.getItem("ichigo-theme-v8") || "black-blue");
+setTheme(localStorage.getItem("ichigo-theme-v9") || "black-blue");
 
 themeSelect.addEventListener("change", (e) => setTheme(e.target.value));
 
@@ -541,10 +569,10 @@ function selectGame(gameKey) {
   if (!data) return;
 
   showSection("games");
-  document.getElementById("game-title").textContent = data.name;
-  document.getElementById("game-subtitle").textContent = `Username: ${data.ign} • Equipped: ${cursorsLibrary[data.cursorKey].label}`;
   document.getElementById("detail-logo").innerHTML = data.logoSvg;
+  document.getElementById("detail-badge").textContent = data.badge;
   document.getElementById("detail-name").textContent = data.name;
+  document.getElementById("ign-platform-label").textContent = data.idLabel;
   document.getElementById("detail-ign").textContent = data.ign;
   document.getElementById("detail-weapon-name").textContent = `Cursor: ${cursorsLibrary[data.cursorKey].label}`;
   document.getElementById("detail-desc").textContent = data.desc;
@@ -562,7 +590,9 @@ function selectGame(gameKey) {
 (function initDefaultGamePreview() {
   const data = gamesData.valorant;
   document.getElementById("detail-logo").innerHTML = data.logoSvg;
+  document.getElementById("detail-badge").textContent = data.badge;
   document.getElementById("detail-name").textContent = data.name;
+  document.getElementById("ign-platform-label").textContent = data.idLabel;
   document.getElementById("detail-ign").textContent = data.ign;
 })();
 
@@ -575,10 +605,9 @@ document.querySelectorAll(".duo-card[data-game], .rank-card[data-game]").forEach
 document.getElementById("copy-ign-btn").addEventListener("click", () => {
   const ign = document.getElementById("detail-ign").textContent;
   navigator.clipboard.writeText(ign);
-  const badge = document.getElementById("copy-ign-btn");
-  const original = badge.innerHTML;
-  badge.innerHTML = `<span class="ign-label">COPIED:</span> <strong>${ign}</strong> ✓`;
-  setTimeout(() => { badge.innerHTML = original; }, 1600);
+  const btn = document.getElementById("copy-ign-btn");
+  btn.textContent = "Copied ✓";
+  setTimeout(() => { btn.textContent = "Copy 📋"; }, 1600);
 });
 
 document.addEventListener("mousemove", (e) => {
@@ -596,12 +625,12 @@ document.addEventListener("mousedown", () => {
 document.getElementById("explore-games-btn").addEventListener("click", () => selectGame("valorant"));
 document.getElementById("open-contact-btn").addEventListener("click", () => showSection("contact"));
 
-document.querySelectorAll(".module-tile[data-jump]").forEach((tile) => {
+document.querySelectorAll(".bento-tile[data-jump]").forEach((tile) => {
   tile.addEventListener("click", () => showSection(tile.dataset.jump));
 });
 
 // =========================================================================
-// 6. FULL TICKET SYSTEM WITH ANTI-SPAM COOLDOWNS + SECRET ADMIN CONSOLE
+// 7. FULL TICKET SYSTEM WITH ANTI-SPAM COOLDOWNS + SECRET ADMIN CONSOLE
 // =========================================================================
 const TICKETS_STORAGE_KEY = "ichigo_support_tickets_v1";
 const MY_TICKET_IDS_KEY = "ichigo_my_ticket_ids_v1";
@@ -708,7 +737,6 @@ async function notifyDiscordTicket(ticket, eventLabel, latestText) {
   }
 }
 
-// Live Cooldown Ticker for Buttons
 setInterval(() => {
   const createBtn = document.getElementById("create-ticket-btn");
   if (createBtn) {
@@ -928,7 +956,7 @@ async function openVisitorTicket(ticketId) {
 }
 
 // =========================================================================
-// 7. PRIVATE SECRET ADMIN PORTAL (KEY: Sandeep123$)
+// 8. PRIVATE SECRET ADMIN PORTAL (KEY: Sandeep123$)
 // =========================================================================
 document.getElementById("admin-login-form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -1088,7 +1116,7 @@ function renderAdminThread(ticket) {
 }
 
 // =========================================================================
-// 8. AMBIENT DYNAMIC THEME PARTICLE CANVAS
+// 9. AMBIENT DYNAMIC THEME PARTICLE CANVAS
 // =========================================================================
 const canvas = document.getElementById("particle-canvas");
 const ctx = canvas.getContext("2d");
