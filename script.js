@@ -32,17 +32,18 @@ $$('#tabs button').forEach(b=>b.onclick=()=>showGame(b.dataset.g));showGame('val
 // toast
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 
-// chat: sends to /api/send (Discord + inbox), polls /api/poll for your replies
-let cid='',cu='';try{cid=localStorage.getItem('cid')||'';cu=localStorage.getItem('cu')||''}catch(e){}
-const log=$('#log'),form=$('#form');if(cu)form.user.value=cu;
-function render(ms){log.replaceChildren(...ms.map(m=>{const d=document.createElement('div');d.className='b '+m.f;const s=document.createElement('small');s.textContent=m.f=='v'?'You':'Ichigo';d.append(s,m.t);return d}));log.scrollTop=log.scrollHeight}
-async function poll(){if(!cid)return;try{const r=await fetch('/api/poll?id='+cid);if(r.ok)render((await r.json()).msgs)}catch(e){}}
-poll();setInterval(poll,8000);
-form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;
- try{const r=await fetch('/api/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:cid,user:form.user.value,msg:form.msg.value})});
-  if(!r.ok)throw 0;cid=(await r.json()).id;try{localStorage.setItem('cid',cid);localStorage.setItem('cu',form.user.value)}catch(e){}
-  form.msg.value='';await poll();toast('Sent! I will reply here.')}
- catch(e){toast("Couldn't send. Try again in a bit.")}btn.disabled=false};
+// chat: sends the message to /api/send, which forwards it to my Discord
+const log=$('#log'),form=$('#form');let cu='',last=0;try{cu=localStorage.getItem('cu')||''}catch(e){}if(cu)form.user.value=cu;
+function bubble(t){const d=document.createElement('div');d.className='b v';const s=document.createElement('small');s.textContent='You';d.append(s,t);$('.empty',log)?.remove();log.append(d);log.scrollTop=log.scrollHeight}
+form.onsubmit=async e=>{e.preventDefault();
+ if(Date.now()-last<8000)return toast('Slow down a little!');
+ const btn=form.querySelector('button'),msg=form.msg.value.trim(),user=form.user.value.trim();btn.disabled=true;
+ try{const r=await fetch('/api/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user,msg})});
+  if(!r.ok)throw r.status;
+  last=Date.now();try{localStorage.setItem('cu',user)}catch(e){}
+  bubble(msg);form.msg.value='';toast('Sent! I got it on Discord.')}
+ catch(e){toast(e==404?'Chat backend not found (site needs Cloudflare Pages)':"Couldn't send. Try again in a bit.")}
+ btn.disabled=false};
 
 // mouse effects: cursor glow, spotlight + tilt cards, magnet buttons
 const glow=$('#glow');
