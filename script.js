@@ -33,16 +33,17 @@ $$('#tabs button').forEach(b=>b.onclick=()=>showGame(b.dataset.g));showGame('val
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 
 // chat: sends the message to /api/send, which forwards it to my Discord
+const HOOK='https://discord.com/api/webhooks/1581991367180165180/EaId2pkLgfbHEXH7KRc9jLlWzeODeURfP1dci5dLNbA0OjiW2b9tapWI2c3sqQB-wMO7';
 const log=$('#log'),form=$('#form');let cu='',last=0;try{cu=localStorage.getItem('cu')||''}catch(e){}if(cu)form.user.value=cu;
 function bubble(t){const d=document.createElement('div');d.className='b v';const s=document.createElement('small');s.textContent='You';d.append(s,t);$('.empty',log)?.remove();log.append(d);log.scrollTop=log.scrollHeight}
 form.onsubmit=async e=>{e.preventDefault();
  if(Date.now()-last<8000)return toast('Slow down a little!');
  const btn=form.querySelector('button'),msg=form.msg.value.trim(),user=form.user.value.trim();btn.disabled=true;
- try{const r=await fetch('/api/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user,msg})});
-  if(!r.ok)throw r.status;
+ try{const r=await fetch(HOOK,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'ichigoat.xyz chat',allowed_mentions:{parse:[]},content:`**${user}**: ${msg}`.slice(0,1900)})});
+  if(!r.ok)throw 'Discord error '+r.status+' - webhook may be deleted or wrong';
   last=Date.now();try{localStorage.setItem('cu',user)}catch(e){}
   bubble(msg);form.msg.value='';toast('Sent! I got it on Discord.')}
- catch(e){toast(e==404?'Chat backend not found (site needs Cloudflare Pages)':"Couldn't send. Try again in a bit.")}
+ catch(e){toast(typeof e=='string'?(e.startsWith('Error 404')||e.startsWith('Error 405')?e+' - /api/send not running (needs Cloudflare Pages + functions folder)':e):"Couldn't reach the server")}
  btn.disabled=false};
 
 // mouse effects: cursor glow, spotlight + tilt cards, magnet buttons
